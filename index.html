@@ -169,14 +169,6 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
 .success-box .icon{font-size:72px;margin-bottom:20px}
 .success-box h3{font-family:'Manrope',sans-serif;font-size:24px;margin-bottom:12px}
 .success-box p{color:var(--muted);margin-bottom:24px}
-.video-placeholder{aspect-ratio:16/9;background:#000;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin:20px 0}
-.video-placeholder .play-btn{width:80px;height:80px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;cursor:pointer;transition:transform .2s;box-shadow:var(--shadow-glow)}
-.video-placeholder .play-btn:hover{transform:scale(1.1)}
-.map-container{aspect-ratio:16/9;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);margin:20px 0}
-.map-container iframe{width:100%;height:100%;border:0}
-.logos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;margin:20px 0}
-.logo-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;font-weight:700;color:var(--muted);transition:all .2s}
-.logo-item:hover{border-color:var(--accent);color:var(--text)}
 @media(max-width:900px){.nav-links{display:none}.hero{padding:110px 0 50px}.editor{grid-template-columns:1fr}.editor-panel,.editor-preview{height:auto;min-height:400px}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}.price-card.featured{transform:none}.price-card.featured:hover{transform:translateY(-4px)}.generator-wrap{padding:24px}}
 </style>
 </head>
@@ -630,12 +622,12 @@ function parseDescription(desc,type){
   let title=CONTENT[type].title,sub=CONTENT[type].sub,description=CONTENT[type].desc,cta=CONTENT[type].cta;
   if(d.includes('английск')||d.includes('english')||d.includes('язык')){title='Английский, который работает';sub='Разговорный английский для взрослых с носителями языка';description='Индивидуальные занятия с сертифицированными преподавателями. Гибкий график, гарантия результата за 90 дней или вернём деньги.';cta='Записаться на пробный урок';}
   else if(d.includes('курс')||d.includes('обучен')||d.includes('школ')){title='Освойте востребованную профессию';sub='Практическое обучение от экспертов индустрии';description='Структурированная программа с домашними заданиями, обратной связью и сертификатом. Доступ к материалам навсегда.';cta='Начать обучение';}
-  else if(d.includes('магазин')||d.includes('товар')||d.includes('продаж')){title='Товары, которые выбирают тысячи';sub='Качество, проверенное временем';description='Широкий ассортимент, быстрая доставка по всей России, гарантия качества и удобный возврат.';cta:'Перейти в каталог';}
-  else if(d.includes('услуг')||d.includes('сервис')){title='Профессиональные услуги для вас';sub:'Решаем задачи любой сложности';description='Команда экспертов с многолетним опытом. Индивидуальный подход, прозрачные цены, гарантия результата.';cta='Получить консультацию';}
+  else if(d.includes('магазин')||d.includes('товар')||d.includes('продаж')){title='Товары, которые выбирают тысячи';sub='Качество, проверенное временем';description='Широкий ассортимент, быстрая доставка по всей России, гарантия качества и удобный возврат.';cta='Перейти в каталог';}
+  else if(d.includes('услуг')||d.includes('сервис')){title='Профессиональные услуги для вас';sub='Решаем задачи любой сложности';description='Команда экспертов с многолетним опытом. Индивидуальный подход, прозрачные цены, гарантия результата.';cta='Получить консультацию';}
   else if(d.includes('приложен')||d.includes('app')||d.includes('saas')){title='Ваш бизнес в одном приложении';sub='Автоматизация, которая экономит время и деньги';description='Мощная платформа для управления процессами. Интеграции с популярными сервисами, аналитика в реальном времени.';cta='Попробовать бесплатно';}
-  else if(d.includes('портфолио')||d.includes('дизайнер')||d.includes('фриланс')){title='Создаю цифровой опыт, который запоминается';sub:'Дизайнер / Разработчик с опытом 5+ лет';description='80+ завершённых проектов для брендов, стартапов и агентств. Работаю на результат, а не на процесс.';cta:'Посмотреть работы';}
-  else if(d.includes('мероприят')||d.includes('конференц')||d.includes('ивент')){title='Событие, которое нельзя пропустить';sub:'Присоединяйтесь к лидерам отрасли';description='Два дня докладов, воркшопов и нетворкинга. 50+ спикеров, 1000+ участников, незабываемая атмосфера.';cta:'Зарегистрироваться';}
-  else if(d.includes('ваканс')||d.includes('работ')||d.includes('команд')){title='Работайте там, где растут';sub:'Сильная команда, интересные задачи, конкурентная зарплата';description='Мы строим будущее вместе. ДМС, обучение за счёт компании, гибкий график, современный офис.';cta:'Смотреть вакансии';}
+  else if(d.includes('портфолио')||d.includes('дизайнер')||d.includes('фриланс')){title='Создаю цифровой опыт, который запоминается';sub='Дизайнер / Разработчик с опытом 5+ лет';description='80+ завершённых проектов для брендов, стартапов и агентств. Работаю на результат, а не на процесс.';cta='Посмотреть работы';}
+  else if(d.includes('мероприят')||d.includes('конференц')||d.includes('ивент')){title='Событие, которое нельзя пропустить';sub='Присоединяйтесь к лидерам отрасли';description='Два дня докладов, воркшопов и нетворкинга. 50+ спикеров, 1000+ участников, незабываемая атмосфера.';cta='Зарегистрироваться';}
+  else if(d.includes('ваканс')||d.includes('работ')||d.includes('команд')){title='Работайте там, где растут';sub:'Сильная команда, интересные задачи, конкурентная зарплата';description='Мы строим будущее вместе. ДМС, обучение за счёт компании, гибкий график, современный офис.';cta='Смотреть вакансии';}
   return {title,sub,desc:description,cta};
 }
 let currentData=null;
@@ -720,7 +712,7 @@ function buildLanding(d){
     </div></div></section>`;}
   if(d.blocks.includes('video')){blocks+=`<section style="padding:80px 24px;background:${card}"><div style="max-width:800px;margin:0 auto;text-align:center">
     <h2 style="font-size:32px;margin-bottom:32px;color:${fg}">Смотрите, как это работает</h2>
-    <div style="aspect-ratio:16/9;background:${bg};border:1px solid ${border};border-radius:${radius};display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="alert('▶ Видео загружается...')">
+    <div style="aspect-ratio:16/9;background:${bg};border:1px solid ${border};border-radius:${radius};display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="this.innerHTML='<div style=\\'padding:40px;text-align:center\\'><h3 style=\\'color:${fg};margin-bottom:12px\\'>▶ Видео загружается...</h3><p style=\\'color:${muted}\\'>В полной версии здесь будет встроенное видео с YouTube или Vimeo</p></div>'">
       <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,${pal.p},${pal.s});display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;box-shadow:0 10px 40px ${pal.p}66">▶</div>
     </div></div></section>`;}
   if(d.blocks.includes('timer')){blocks+=`<section style="padding:60px 24px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;text-align:center">
