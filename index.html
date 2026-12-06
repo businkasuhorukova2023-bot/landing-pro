@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ЛендингПро — AI-генератор лендингов</title>
+<title>ЛендингПро — AI-генератор лендингов | Ной Технологии</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -454,6 +454,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
       <div class="footer-col">
         <div class="logo" style="margin-bottom:14px"><div class="logo-icon">⚡</div><span>ЛендингПро</span></div>
         <p style="color:var(--muted);font-size:13px;max-width:300px">AI-генератор лендингов мирового уровня. Создавайте продающие сайты за минуты, а не недели.</p>
+        <p style="color:var(--muted);font-size:13px;margin-top:14px">© 2026 Ной Технологии. Автор: Сухоруков Сергей Евгеньевич. Все права защищены.</p>
       </div>
       <div class="footer-col">
         <h4>Продукт</h4>
@@ -627,7 +628,7 @@ function parseDescription(desc,type){
   else if(d.includes('приложен')||d.includes('app')||d.includes('saas')){title='Ваш бизнес в одном приложении';sub='Автоматизация, которая экономит время и деньги';description='Мощная платформа для управления процессами. Интеграции с популярными сервисами, аналитика в реальном времени.';cta='Попробовать бесплатно';}
   else if(d.includes('портфолио')||d.includes('дизайнер')||d.includes('фриланс')){title='Создаю цифровой опыт, который запоминается';sub='Дизайнер / Разработчик с опытом 5+ лет';description='80+ завершённых проектов для брендов, стартапов и агентств. Работаю на результат, а не на процесс.';cta='Посмотреть работы';}
   else if(d.includes('мероприят')||d.includes('конференц')||d.includes('ивент')){title='Событие, которое нельзя пропустить';sub='Присоединяйтесь к лидерам отрасли';description='Два дня докладов, воркшопов и нетворкинга. 50+ спикеров, 1000+ участников, незабываемая атмосфера.';cta='Зарегистрироваться';}
-  else if(d.includes('ваканс')||d.includes('работ')||d.includes('команд')){title='Работайте там, где растут';sub:'Сильная команда, интересные задачи, конкурентная зарплата';description='Мы строим будущее вместе. ДМС, обучение за счёт компании, гибкий график, современный офис.';cta='Смотреть вакансии';}
+  else if(d.includes('ваканс')||d.includes('работ')||d.includes('команд')){title='Работайте там, где растут';sub='Сильная команда, интересные задачи, конкурентная зарплата';description='Мы строим будущее вместе. ДМС, обучение за счёт компании, гибкий график, современный офис.';cta='Смотреть вакансии';}
   return {title,sub,desc:description,cta};
 }
 let currentData=null;
@@ -760,7 +761,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 </section>
 <section class="features"><div class="features-grid">${features}</div></section>
 ${blocks}
-<footer style="padding:40px 24px;text-align:center;color:${muted};font-size:13px;border-top:1px solid ${border}">© 2026 · Создано с помощью ЛендингПро</footer>
+<footer style="padding:40px 24px;text-align:center;color:${muted};font-size:13px;border-top:1px solid ${border}">© 2026 Ной Технологии. Создано с помощью ЛендингПро</footer>
 <script>
 document.getElementById('leadForm')?.addEventListener('submit',function(e){
   e.preventDefault();
