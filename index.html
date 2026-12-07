@@ -6,7 +6,7 @@
 <title>ЛендингПро — AI-генератор лендингов</title>
 <!--
   ============================================================
-  ЛЕНДИНГПРО v1.1 — AI-ГЕНЕРАТОР ЛЕНДИНГОВ
+  ЛЕНДИНГПРО v1.2 — AI-ГЕНЕРАТОР ЛЕНДИНГОВ
   ============================================================
   © 2026 Сергей Сухоруков. Все права защищены.
   Лицензия: Proprietary (частная собственность)
@@ -220,8 +220,8 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
 .modal.show{display:flex}
 .modal-content{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:40px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
 .modal-content.large{max-width:900px}
-.modal-content.video-modal{max-width:900px;padding:0;background:#000;border-radius:var(--radius-lg);overflow:hidden}
-.modal-content.video-modal iframe{width:100%;height:100%;min-height:500px;border:0;display:block}
+.modal-content.video-modal{max-width:900px;width:90%;padding:0;background:#000;border-radius:var(--radius-lg);overflow:hidden;position:relative}
+.modal-content.video-modal iframe{width:100%;height:500px;border:0;display:block;background:#000}
 .modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:8px;background:rgba(0,0,0,0.7);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .2s;z-index:10;border:1px solid rgba(255,255,255,0.2)}
 .modal-close:hover{background:var(--danger);border-color:transparent}
 .modal h2{font-family:'Manrope',sans-serif;font-size:28px;margin-bottom:20px}
@@ -242,6 +242,8 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
 .loader-text{color:var(--muted);font-size:14px;font-weight:600}
 .ai-status{position:fixed;top:80px;right:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;font-size:12px;color:var(--muted);z-index:90;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
 .ai-status .dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulse 2s infinite}
+.video-rec-card{display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);font-size:12px;transition:all .2s}
+.video-rec-card:hover{border-color:var(--accent);transform:translateX(4px)}
 @media(max-width:900px){.nav-links{display:none}.hero{padding:110px 0 50px}.editor{grid-template-columns:1fr}.editor-panel,.editor-preview{height:auto;min-height:400px}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}.price-card.featured{transform:none}.price-card.featured:hover{transform:translateY(-4px)}.generator-wrap{padding:24px}.calc-box{grid-template-columns:1fr}.calc-result{position:static}.chat-panel{width:calc(100vw - 32px);height:70vh;right:16px;bottom:88px}.ai-status{top:auto;bottom:100px;right:16px}}
 </style>
 </head>
@@ -422,18 +424,13 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
             </div>
           </div>
           <div class="section">
-            <h3>🎥 Видео для лендинга</h3>
-            <div class="field"><label>Источник видео</label>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="video-source-btn active" data-src="youtube" style="padding:8px 14px;border-radius:8px;background:var(--grad);color:#fff;font-size:13px;font-weight:600">YouTube</button>
-                <button class="video-source-btn" data-src="vk" style="padding:8px 14px;border-radius:8px;background:var(--bg2);border:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:600">VK Видео</button>
-                <button class="video-source-btn" data-src="rutube" style="padding:8px 14px;border-radius:8px;background:var(--bg2);border:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:600">Rutube</button>
-              </div>
-            </div>
-            <div class="field"><label>Ссылка на видео</label>
+            <h3>🎥 Видео по теме (автоподбор)</h3>
+            <p style="font-size:11px;color:var(--dim);margin-bottom:10px">AI подбирает видео по теме вашего проекта. Кликните — откроется YouTube.</p>
+            <div id="videoRecommendations" style="display:grid;gap:10px"></div>
+            <p style="font-size:11px;color:var(--dim);margin-top:12px">💡 Хотите встроить конкретное видео в лендинг? Вставьте ссылку:</p>
+            <div class="field" style="margin-top:8px">
               <input id="eVideoUrl" type="text" placeholder="https://youtube.com/watch?v=...">
             </div>
-            <p style="font-size:11px;color:var(--dim);margin-top:6px">Вставьте полную ссылку на видео</p>
           </div>
           <div class="editor-actions">
             <button class="btn-export" id="btnExport">⬇ Скачать HTML</button>
@@ -753,7 +750,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
 <script>
 /**
  * ============================================================
- * ЛЕНДИНГПРО v1.1 — AI-ГЕНЕРАТОР ЛЕНДИНГОВ
+ * ЛЕНДИНГПРО v1.2 — AI-ГЕНЕРАТОР ЛЕНДИНГОВ
  * ============================================================
  * © 2026 Сергей Сухоруков. Все права защищены.
  * Этот код — интеллектуальная собственность автора.
@@ -802,7 +799,7 @@ document.querySelectorAll('.video-source-btn').forEach(btn=>{
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2500);}
 function scrollToGenerator(){document.getElementById('generator').scrollIntoView({behavior:'smooth'});}
 function showDemo(){document.getElementById('demoModal').classList.add('show');}
-function closeModal(id){document.getElementById(id).classList.remove('show');if(id==='videoModal'){const f=document.getElementById('videoFrame');f.src='';f.removeAttribute('src');}}
+function closeModal(id){document.getElementById(id).classList.remove('show');if(id==='videoModal'){const f=document.getElementById('videoFrame');f.src='';}}
 
 function selectPlan(plan){
   const plans={
@@ -847,12 +844,10 @@ function orderCalc(){
   document.getElementById('planModal').classList.add('show');
 }
 
-// ===== ВИДЕО-УРОКИ (ИСПРАВЛЕНО) =====
 document.querySelectorAll('.video-card').forEach(card=>{
   card.addEventListener('click',()=>{
     const videoId=card.dataset.video;
     const iframe=document.getElementById('videoFrame');
-    // Сначала очищаем, потом устанавливаем — это заставляет браузер перезагрузить iframe
     iframe.src='';
     setTimeout(()=>{
       iframe.src='https://www.youtube.com/embed/'+videoId+'?autoplay=1&rel=0';
@@ -996,6 +991,39 @@ function getVideoEmbed(url,source){
   return null;
 }
 
+// ===== АВТОПОДБОР ВИДЕО ПО ТЕМЕ =====
+function getVideoTopics(type,desc){
+  const topics={
+    classic:['как открыть бизнес с нуля','бизнес план кофейня ресторан','маркетинг для малого бизнеса'],
+    saas:['как создать стартап SaaS','SaaS бизнес модель','разработка мобильного приложения'],
+    course:['как создать онлайн курс','продажа курсов в интернете','платформа для обучения'],
+    event:['как организовать мероприятие','проведение конференций','event маркетинг'],
+    product:['запуск нового продукта','маркетинг товара','продажи в интернете'],
+    portfolio:['как сделать портфолио','портфолио дизайнера примеры','фриланс советы начинающим'],
+    lead:['лидогенерация примеры','воронка продаж как создать','lead magnet идеи'],
+    hr:['HR бренд компании','как нанять сотрудников','корпоративная культура'],
+    crowd:['краудфандинг как запустить','kickstarter советы','как собрать деньги на проект']
+  };
+  const list=topics[type]||topics.classic;
+  if(desc)list.unshift(desc);
+  return list.slice(0,3);
+}
+
+function updateVideoRecommendations(){
+  if(!currentData)return;
+  const container=document.getElementById('videoRecommendations');
+  if(!container)return;
+  const topics=getVideoTopics(currentData.type,currentData.originalDesc);
+  container.innerHTML=topics.map((topic,i)=>{
+    const searchUrl=`https://www.youtube.com/results?search_query=${encodeURIComponent(topic)}`;
+    return `<a href="${searchUrl}" target="_blank" rel="noopener" class="video-rec-card">
+      <span style="font-size:16px">▶</span>
+      <span style="flex:1">${topic}</span>
+      <span style="color:var(--muted)">↗</span>
+    </a>`;
+  }).join('');
+}
+
 let currentData=null;
 document.getElementById('genBtn').addEventListener('click',async()=>{
   const desc=document.getElementById('fDesc').value.trim();
@@ -1013,7 +1041,6 @@ document.getElementById('genBtn').addEventListener('click',async()=>{
   const aiTexts=await generateAITexts(desc,type,segment,lang);
   const c=aiTexts||parseDescription(desc,type);
   clearInterval(iv);
-  // ИСПРАВЛЕНИЕ: защита от undefined
   currentData={
     title:c.title||'Ваш бизнес',
     subtitle:c.subtitle||c.sub||'',
@@ -1075,8 +1102,30 @@ function buildLanding(d){
   if(d.blocks.includes('faq'))blocks+=`<section style="padding:80px 24px;background:${card}"><div style="max-width:800px;margin:0 auto"><h2 style="font-size:32px;text-align:center;margin-bottom:48px;color:${fg}">FAQ</h2>${['Как начать?','Гарантии?','Возврат?'].map((q,i)=>`<details style="padding:20px;border:1px solid ${border};border-radius:${radius};margin-bottom:12px;background:${bg}"><summary style="font-weight:700;color:${fg};cursor:pointer">${q}</summary><p style="color:${muted};margin-top:12px">${['Оставьте заявку.','Гарантия результата.','14 дней без вопросов.'][i]}</p></details>`).join('')}</div></section>`;
   if(d.blocks.includes('pricing'))blocks+=`<section style="padding:80px 24px;background:${bg}"><div style="max-width:1100px;margin:0 auto"><h2 style="font-size:32px;text-align:center;margin-bottom:48px;color:${fg}">Тарифы</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">${[['Старт','0₽/мес','Базовые'],['Про','990₽/мес','Всё'],['Бизнес','2990₽/мес','Команды']].map(([n,p,dd])=>`<div style="padding:32px;background:${card};border:1px solid ${border};border-radius:${radius};text-align:center"><div style="font-weight:700;color:${muted};margin-bottom:12px">${n}</div><div style="font-size:36px;font-weight:800;color:${fg};margin-bottom:8px">${p}</div><p style="color:${muted};margin-bottom:24px">${dd}</p><button onclick="alert('Тариф: ${n}')" style="width:100%;padding:12px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;border:none;border-radius:${radius};font-weight:700;cursor:pointer">Выбрать</button></div>`).join('')}</div></div></section>`;
   if(d.blocks.includes('video')){
-    let vh=videoEmbed?`<iframe src="${videoEmbed}" style="width:100%;height:100%;border:0;border-radius:${radius}" allowfullscreen></iframe>`:`<div style="text-align:center;padding:40px"><div style="font-size:48px;margin-bottom:16px">🎬</div><h3 style="color:${fg}">Добавьте ссылку на видео</h3><p style="color:${muted}">YouTube, VK или Rutube</p></div>`;
-    blocks+=`<section style="padding:80px 24px;background:${card}"><div style="max-width:800px;margin:0 auto;text-align:center"><h2 style="font-size:32px;margin-bottom:32px;color:${fg}">Как это работает</h2><div style="aspect-ratio:16/9;background:${bg};border:1px solid ${border};border-radius:${radius};overflow:hidden">${vh}</div></div></section>`;
+    // Автоподбор видео по теме
+    const topics=getVideoTopics(d.type,d.originalDesc);
+    let videoCards=topics.map((topic,i)=>{
+      const searchUrl=`https://www.youtube.com/results?search_query=${encodeURIComponent(topic)}`;
+      return `<a href="${searchUrl}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:14px;background:${bg};border:1px solid ${border};border-radius:${radius};text-decoration:none;color:${fg};transition:all .2s;margin-bottom:10px" onmouseover="this.style.borderColor='${pal.p}';this.style.transform='translateX(4px)'" onmouseout="this.style.borderColor='${border}';this.style.transform='none'">
+        <div style="width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,${pal.p},${pal.s});display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">▶</div>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:14px;margin-bottom:4px">Видео ${i+1}</div>
+          <div style="font-size:12px;color:${muted};line-height:1.3">${topic}</div>
+        </div>
+        <div style="font-size:18px;color:${muted}">↗</div>
+      </a>`;
+    }).join('');
+    let vh='';
+    if(videoEmbed){
+      vh=`<div style="margin-bottom:24px"><iframe src="${videoEmbed}" style="width:100%;height:400px;border:0;border-radius:${radius}" allowfullscreen></iframe></div>`;
+    }
+    blocks+=`<section style="padding:80px 24px;background:${card}"><div style="max-width:800px;margin:0 auto">
+      <h2 style="font-size:32px;margin-bottom:12px;color:${fg};text-align:center">📺 Полезные видео по теме</h2>
+      <p style="color:${muted};text-align:center;margin-bottom:32px;font-size:15px">Подобрали для вас материалы по теме "${d.title}"</p>
+      ${vh}
+      ${videoCards}
+      <p style="color:${muted};text-align:center;margin-top:20px;font-size:12px">Кликните на видео — откроется YouTube с нужным поиском</p>
+    </div></section>`;
   }
   if(d.blocks.includes('timer'))blocks+=`<section style="padding:60px 24px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;text-align:center"><h2 style="font-size:28px;margin-bottom:24px">⏰ Предложение через:</h2><div style="display:flex;gap:16px;justify-content:center;font-size:32px;font-weight:800;flex-wrap:wrap"><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="td">02</div><div style="font-size:12px">дней</div></div><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="th">14</div><div style="font-size:12px">часов</div></div><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="tm">37</div><div style="font-size:12px">минут</div></div><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="ts">45</div><div style="font-size:12px">секунд</div></div></div></section>`;
   if(d.blocks.includes('map'))blocks+=`<section style="padding:80px 24px;background:${bg}"><div style="max-width:1100px;margin:0 auto;text-align:center"><h2 style="font-size:32px;margin-bottom:32px;color:${fg}">Как нас найти</h2><div style="aspect-ratio:16/9;border-radius:${radius};overflow:hidden;border:1px solid ${border}"><iframe src="https://yandex.ru/map-widget/v1/?ll=37.6173,55.7558&z=12" style="width:100%;height:100%;border:0" allowfullscreen></iframe></div><p style="color:${muted};margin-top:20px">📍 Москва | 📞 +7 (999) 123-45-67</p></div></section>`;
@@ -1086,7 +1135,6 @@ function buildLanding(d){
 
 function updatePreview(){
   if(!currentData)return;
-  // ИСПРАВЛЕНИЕ: защита от undefined
   currentData.title=document.getElementById('eTitle').value||currentData.title||'Ваш бизнес';
   currentData.subtitle=document.getElementById('eSubtitle').value||currentData.subtitle||'';
   currentData.cta=document.getElementById('eCta').value||currentData.cta||'Узнать больше';
@@ -1096,6 +1144,7 @@ function updatePreview(){
   if(ac)currentData.color=ac.dataset.color;
   currentData.blocks=[...document.querySelectorAll('#eBlocks input:checked')].map(i=>i.value);
   document.getElementById('previewFrame').srcdoc=buildLanding(currentData);
+  updateVideoRecommendations();
 }
 
 document.getElementById('btnExport').addEventListener('click',()=>{
@@ -1126,7 +1175,7 @@ function updateAIStatus(){
 }
 updateAIStatus();
 
-console.log('%c⚡ ЛЕНДИНГПРО v1.1','color:#8b5cf6;font-size:24px;font-weight:bold;');
+console.log('%c⚡ ЛЕНДИНГПРО v1.2','color:#8b5cf6;font-size:24px;font-weight:bold;');
 console.log('%c© 2026 Сергей Сухоруков. Все права защищены.','color:#f472b6;font-size:14px;');
 console.log('%cКопирование запрещено. Ст. 146 УК РФ.','color:#ef4444;font-size:12px;');
 </script>
