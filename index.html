@@ -3,7 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ЛендингПро — AI-генератор лендингов | Ной Технологии</title>
+<title>ЛендингПро — AI-генератор лендингов</title>
+<!--
+  ============================================================
+  ЛЕНДИНГПРО — AI-ГЕНЕРАТОР ЛЕНДИНГОВ v1.0
+  ============================================================
+  © 2026 Сергей Сухоруков. Все права защищены.
+  
+  Лицензия: Proprietary (частная собственность)
+  Автор: Сергей Сухоруков
+  Email: sukhорukov19807580@gmail.com
+  
+  ЗАПРЕЩЕНО без письменного разрешения автора:
+  - Копирование кода полностью или частично
+  - Распространение и перепубликация
+  - Модификация и создание производных продуктов
+  - Коммерческое использование без лицензии
+  - Удаление или изменение этого копирайта
+  
+  Нарушение преследуется по закону РФ:
+  - ст. 146 УК РФ (нарушение авторских прав)
+  - ст. 1252 ГК РФ (защита исключительных прав)
+  ============================================================
+-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -26,18 +48,19 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 ::selection{background:rgba(139,92,246,0.4);color:#fff}
 button,input,select,textarea{font-family:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none}
-a{color:inherit;text-decoration:none}
+a{color:inherit;text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent)}
 .container{max-width:1400px;margin:0 auto;padding:0 24px}
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(9,9,11,0.75);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--border);padding:14px 0}
 nav .container{display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
 .logo-icon{width:34px;height:34px;border-radius:9px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:var(--shadow-glow);position:relative;overflow:hidden}
 .logo-icon::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.3),transparent 60%)}
-.nav-links{display:flex;gap:28px;align-items:center}
-.nav-links a{color:var(--muted);font-size:14px;font-weight:500;transition:color .2s}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:500}
 .nav-links a:hover{color:var(--text)}
 .nav-cta{background:var(--grad);color:#fff;padding:10px 22px;border-radius:10px;font-weight:700;font-size:14px;transition:transform .2s,box-shadow .2s}
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(139,92,246,0.4)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(139,92,246,0.4);color:#fff}
 .hero{padding:150px 0 80px;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,0.18) 0%,transparent 60%);pointer-events:none}
 .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
@@ -49,12 +72,12 @@ nav .container{display:flex;align-items:center;justify-content:space-between}
 .hero h1 .grad{background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:clamp(16px,1.5vw,20px);color:var(--muted);max-width:640px;margin:0 auto 40px;animation:fadeUp .6s .2s ease-out both}
 .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .6s .3s ease-out both}
-.btn-primary{background:var(--grad);color:#fff;padding:16px 32px;border-radius:12px;font-weight:700;font-size:16px;transition:all .25s;box-shadow:0 10px 40px rgba(139,92,246,0.35);position:relative;overflow:hidden}
+.btn-primary{background:var(--grad);color:#fff;padding:16px 32px;border-radius:12px;font-weight:700;font-size:16px;transition:all .25s;box-shadow:0 10px 40px rgba(139,92,246,0.35);position:relative;overflow:hidden;display:inline-block}
 .btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transition:left .5s}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 15px 50px rgba(139,92,246,0.5)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 15px 50px rgba(139,92,246,0.5);color:#fff}
 .btn-primary:hover::before{left:100%}
-.btn-secondary{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:16px 32px;border-radius:12px;font-weight:600;font-size:16px;transition:all .25s}
-.btn-secondary:hover{border-color:var(--accent);background:var(--surface2);transform:translateY(-2px)}
+.btn-secondary{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:16px 32px;border-radius:12px;font-weight:600;font-size:16px;transition:all .25s;display:inline-block}
+.btn-secondary:hover{border-color:var(--accent);background:var(--surface2);transform:translateY(-2px);color:var(--text)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;padding:50px 0;border-bottom:1px solid var(--border);margin-bottom:80px}
 .stat{text-align:center}
@@ -81,7 +104,6 @@ section{padding:90px 0}
 .checkbox.checked{background:rgba(139,92,246,0.1);border-color:var(--accent)}
 .generate-btn{width:100%;background:var(--grad-hot);color:#fff;padding:18px;border-radius:12px;font-weight:800;font-size:17px;transition:all .3s;position:relative;overflow:hidden;letter-spacing:-0.01em}
 .generate-btn:hover{transform:translateY(-2px);box-shadow:0 20px 60px rgba(139,92,246,0.45)}
-.generate-btn:disabled{opacity:.6;cursor:not-allowed}
 .editor{display:grid;grid-template-columns:340px 1fr;gap:20px;margin-top:40px;min-height:700px}
 .editor-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;height:700px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg2)}
 .editor-panel::-webkit-scrollbar{width:8px}
@@ -140,12 +162,78 @@ section{padding:90px 0}
 footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-gradient(180deg,var(--bg),#050507)}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
 .footer-col h4{font-size:12px;font-weight:800;margin-bottom:16px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted)}
-.footer-col a{display:block;color:var(--muted);font-size:13px;padding:5px 0;transition:color .2s}
+.footer-col a{display:block;color:var(--muted);font-size:13px;padding:5px 0}
 .footer-col a:hover{color:var(--text)}
 .footer-bottom{padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;color:var(--dim);font-size:12px}
-.socials{display:flex;gap:12px}
-.socials a{width:34px;height:34px;border-radius:8px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s;font-size:13px}
-.socials a:hover{border-color:var(--accent);color:var(--text);transform:translateY(-2px)}
+.calc-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:40px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start}
+.calc-form{display:flex;flex-direction:column;gap:18px}
+.calc-result{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;text-align:center;position:sticky;top:90px}
+.calc-result .label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px}
+.calc-price{font-family:'Manrope',sans-serif;font-size:48px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;margin-bottom:6px}
+.calc-period{color:var(--muted);font-size:13px;margin-bottom:20px}
+.calc-breakdown{text-align:left;margin-bottom:24px}
+.calc-breakdown .row{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;color:var(--muted);border-bottom:1px dashed var(--border)}
+.calc-breakdown .row span:last-child{color:var(--text);font-weight:600}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.video-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all .3s}
+.video-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow-glow)}
+.video-thumb{aspect-ratio:16/9;background:var(--bg2);position:relative;display:flex;align-items:center;justify-content:center}
+.video-thumb img{width:100%;height:100%;object-fit:cover}
+.video-thumb .play{position:absolute;width:60px;height:60px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:var(--shadow-glow)}
+.video-info{padding:18px}
+.video-info h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.video-info p{font-size:12.5px;color:var(--muted)}
+.video-duration{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.8);color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700}
+.chat-fab{position:fixed;bottom:24px;right:24px;width:60px;height:60px;border-radius:50%;background:var(--grad);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(139,92,246,0.5);z-index:90;transition:all .3s}
+.chat-fab:hover{transform:scale(1.1)}
+.chat-fab .notif{position:absolute;top:-2px;right:-2px;width:18px;height:18px;border-radius:50%;background:var(--success);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.chat-panel{position:fixed;bottom:100px;right:24px;width:380px;max-width:calc(100vw - 48px);height:520px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);display:none;flex-direction:column;z-index:95;overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--bg2)}
+.chat-head .avatar{width:36px;height:36px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:18px}
+.chat-head h4{font-size:15px;font-weight:700}
+.chat-head small{font-size:11px;color:var(--success);display:flex;align-items:center;gap:4px}
+.chat-head small::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--success)}
+.chat-head .close{margin-left:auto;width:30px;height:30px;border-radius:8px;color:var(--muted);font-size:16px}
+.chat-head .close:hover{background:var(--surface2);color:var(--text)}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg2)}
+.chat-body::-webkit-scrollbar{width:6px}
+.chat-body::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+.msg{max-width:85%;padding:11px 14px;border-radius:14px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:var(--bg2);border:1px solid var(--border);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:var(--grad);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.typing{display:flex;gap:5px;align-items:center;padding:14px}
+.msg.typing .d{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:blink 1.4s infinite}
+.msg.typing .d:nth-child(2){animation-delay:.2s}
+.msg.typing .d:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.chat-quick{padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);background:var(--bg2)}
+.chat-quick button{padding:7px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:11.5px;font-weight:600;transition:all .2s}
+.chat-quick button:hover{border-color:var(--accent);color:var(--text)}
+.chat-input{padding:14px;border-top:1px solid var(--border);display:flex;gap:10px;background:var(--bg2)}
+.chat-input input{flex:1;background:var(--surface);border:1px solid var(--border);padding:12px 14px;border-radius:10px;color:var(--text);font-size:13.5px}
+.chat-input input:focus{outline:none;border-color:var(--accent)}
+.chat-input button{width:44px;height:44px;border-radius:10px;background:var(--grad);color:#fff;font-size:18px;flex-shrink:0;transition:all .2s}
+.chat-input button:hover{transform:scale(1.05)}
+.chat-settings{padding:10px 16px;background:var(--bg2);border-top:1px solid var(--border);font-size:11px;color:var(--dim);display:flex;justify-content:space-between;align-items:center}
+.chat-settings a{color:var(--accent3);text-decoration:underline}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:40px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-content.large{max-width:900px}
+.modal-content.video-modal{max-width:900px;padding:0;background:#000;border-radius:var(--radius-lg)}
+.modal-content.video-modal iframe{width:100%;aspect-ratio:16/9;border:0;display:block;border-radius:var(--radius-lg)}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:8px;background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;z-index:2}
+.modal-close:hover{background:var(--danger);color:#fff}
+.modal h2{font-family:'Manrope',sans-serif;font-size:28px;margin-bottom:20px}
+.modal p{color:var(--muted);margin-bottom:24px;line-height:1.6}
+.modal-form{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.modal-form input,.modal-form textarea{background:var(--bg2);border:1px solid var(--border);padding:14px 16px;border-radius:10px;color:var(--text);font-size:15px;transition:all .2s}
+.modal-form input:focus,.modal-form textarea:focus{outline:none;border-color:var(--accent)}
+.success-box{text-align:center;padding:40px 20px}
+.success-box .icon{font-size:72px;margin-bottom:20px}
+.success-box h3{font-family:'Manrope',sans-serif;font-size:24px;margin-bottom:12px}
+.success-box p{color:var(--muted);margin-bottom:24px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--grad);color:#fff;padding:14px 24px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:var(--shadow-lg);opacity:0;transition:all .3s;z-index:1000;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .loader-overlay{position:fixed;inset:0;background:rgba(9,9,11,0.9);backdrop-filter:blur(10px);z-index:999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px}
@@ -153,23 +241,9 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
 .loader{width:64px;height:64px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--accent);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .loader-text{color:var(--muted);font-size:14px;font-weight:600}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
-.modal.show{display:flex}
-.modal-content{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:40px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
-.modal-content.large{max-width:900px}
-.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:8px;background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s}
-.modal-close:hover{background:var(--danger);color:#fff}
-.modal h2{font-family:'Manrope',sans-serif;font-size:28px;margin-bottom:20px}
-.modal p{color:var(--muted);margin-bottom:24px;line-height:1.6}
-.modal-form{display:flex;flex-direction:column;gap:14px;margin-top:20px}
-.modal-form input,.modal-form textarea{background:var(--bg2);border:1px solid var(--border);padding:14px 16px;border-radius:10px;color:var(--text);font-size:15px;transition:all .2s}
-.modal-form input:focus,.modal-form textarea:focus{outline:none;border-color:var(--accent)}
-.modal-form textarea{resize:vertical;min-height:80px;font-family:inherit}
-.success-box{text-align:center;padding:40px 20px}
-.success-box .icon{font-size:72px;margin-bottom:20px}
-.success-box h3{font-family:'Manrope',sans-serif;font-size:24px;margin-bottom:12px}
-.success-box p{color:var(--muted);margin-bottom:24px}
-@media(max-width:900px){.nav-links{display:none}.hero{padding:110px 0 50px}.editor{grid-template-columns:1fr}.editor-panel,.editor-preview{height:auto;min-height:400px}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}.price-card.featured{transform:none}.price-card.featured:hover{transform:translateY(-4px)}.generator-wrap{padding:24px}}
+.ai-status{position:fixed;top:80px;right:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 18px;font-size:13px;color:var(--muted);z-index:90;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow)}
+.ai-status .dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulse 2s infinite}
+@media(max-width:900px){.nav-links{display:none}.hero{padding:110px 0 50px}.editor{grid-template-columns:1fr}.editor-panel,.editor-preview{height:auto;min-height:400px}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}.price-card.featured{transform:none}.price-card.featured:hover{transform:translateY(-4px)}.generator-wrap{padding:24px}.calc-box{grid-template-columns:1fr}.calc-result{position:static}.chat-panel{width:calc(100vw - 32px);height:70vh;right:16px;bottom:88px}.ai-status{top:auto;bottom:100px;right:16px}}
 </style>
 </head>
 <body>
@@ -179,19 +253,25 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
     <div class="logo"><div class="logo-icon">⚡</div><span>ЛендингПро</span></div>
     <div class="nav-links">
       <a href="#generator">Генератор</a>
-      <a href="#types">Типы</a>
-      <a href="#how">Как работает</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#gallery">Шаблоны</a>
+      <a href="#video">Уроки</a>
       <a href="#pricing">Цены</a>
       <button class="nav-cta" onclick="scrollToGenerator()">Начать бесплатно</button>
     </div>
   </div>
 </nav>
 
+<div class="ai-status" id="aiStatus">
+  <span class="dot"></span>
+  <span id="aiStatusText">AI: Pollinations (бесплатно)</span>
+</div>
+
 <section class="hero">
   <div class="container">
-    <div class="badge"><span class="dot"></span>Новое поколение AI-конструкторов</div>
+    <div class="badge"><span class="dot"></span>Настоящий AI генерирует тексты</div>
     <h1>Создайте лендинг<br><span class="grad">за 60 секунд</span></h1>
-    <p>Универсальный AI-генератор, который заменяет дизайнера, копирайтера и верстальщика. От идеи до публикации — один клик.</p>
+    <p>AI пишет продающие тексты под ваш бизнес. Не шаблоны — уникальный контент для каждой ниши.</p>
     <div class="hero-cta">
       <button class="btn-primary" onclick="scrollToGenerator()">🚀 Сгенерировать лендинг</button>
       <button class="btn-secondary" onclick="showDemo()">▶ Смотреть демо</button>
@@ -212,14 +292,14 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
   <div class="container">
     <div class="section-head">
       <div class="badge">⚡ AI-генератор</div>
-      <h2>Опишите проект — получите лендинг</h2>
-      <p>Заполните форму, и AI создаст продающий лендинг под ваш бизнес за минуту</p>
+      <h2>Опишите проект — AI напишет лендинг</h2>
+      <p>Настоящий AI анализирует вашу нишу и создаёт уникальные продающие тексты</p>
     </div>
     <div class="generator-wrap">
       <div class="form-grid">
         <div class="form-group full">
           <label>Опишите ваш проект</label>
-          <textarea id="fDesc" placeholder="Например: Онлайн-школа английского для взрослых с носителями языка, фокус на разговорную практику, гибкий график, гарантия результата за 90 дней..."></textarea>
+          <textarea id="fDesc" placeholder="Например: Онлайн-школа английского для взрослых с носителями языка..."></textarea>
         </div>
         <div class="form-group">
           <label>Тип лендинга</label>
@@ -289,21 +369,22 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
             <label class="checkbox"><input type="checkbox" value="map">🗺️ Карта</label>
             <label class="checkbox"><input type="checkbox" value="video">🎥 Видео</label>
             <label class="checkbox"><input type="checkbox" value="timer">⏱️ Таймер</label>
-            <label class="checkbox"><input type="checkbox" value="social">🏆 Соц. доказательства</label>
+            <label class="checkbox"><input type="checkbox" value="benefits">🏆 Преимущества</label>
             <label class="checkbox"><input type="checkbox" value="pricing">💰 Ценовые планы</label>
           </div>
         </div>
       </div>
-      <button class="generate-btn" id="genBtn">⚡ Сгенерировать лендинг</button>
+      <button class="generate-btn" id="genBtn">⚡ Сгенерировать лендинг с AI</button>
 
       <div class="editor" id="editor" style="display:none">
         <div class="editor-panel">
           <div class="section">
-            <h3>📝 Контент</h3>
+            <h3>📝 Контент (AI сгенерировал)</h3>
             <div class="field"><label>Заголовок</label><input id="eTitle" type="text"></div>
             <div class="field"><label>Подзаголовок</label><input id="eSubtitle" type="text"></div>
             <div class="field"><label>CTA кнопка</label><input id="eCta" type="text"></div>
             <div class="field"><label>Описание</label><textarea id="eDesc"></textarea></div>
+            <button class="btn-copy" id="btnRegenText" style="margin-top:10px">🔄 Перегенерировать тексты через AI</button>
           </div>
           <div class="section">
             <h3>🎨 Стиль</h3>
@@ -338,13 +419,25 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
               <label class="checkbox"><input type="checkbox" value="video">Видео</label>
               <label class="checkbox"><input type="checkbox" value="timer">Таймер</label>
               <label class="checkbox"><input type="checkbox" value="map">Карта</label>
-              <label class="checkbox"><input type="checkbox" value="social">Соц. док-ва</label>
+              <label class="checkbox"><input type="checkbox" value="benefits">Преимущества</label>
+            </div>
+          </div>
+          <div class="section">
+            <h3>🎥 Видео для лендинга</h3>
+            <div class="field"><label>Источник видео</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="video-source-btn active" data-src="youtube" style="padding:8px 14px;border-radius:8px;background:var(--grad);color:#fff;font-size:13px;font-weight:600">YouTube</button>
+                <button class="video-source-btn" data-src="vk" style="padding:8px 14px;border-radius:8px;background:var(--bg2);border:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:600">VK Видео</button>
+                <button class="video-source-btn" data-src="rutube" style="padding:8px 14px;border-radius:8px;background:var(--bg2);border:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:600">Rutube</button>
+              </div>
+            </div>
+            <div class="field"><label>Ссылка на видео</label>
+              <input id="eVideoUrl" type="text" placeholder="https://youtube.com/watch?v=...">
             </div>
           </div>
           <div class="editor-actions">
             <button class="btn-export" id="btnExport">⬇ Скачать HTML</button>
             <button class="btn-copy" id="btnCopy">📋 Копировать код</button>
-            <button class="btn-copy" id="btnRegen">🔄 Перегенерировать</button>
           </div>
         </div>
         <div class="editor-preview">
@@ -359,23 +452,139 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
   </div>
 </section>
 
+<section id="calculator" style="background:linear-gradient(180deg,var(--bg),var(--surface))">
+  <div class="container">
+    <div class="section-head">
+      <div class="badge">💰 Расчёт стоимости</div>
+      <h2>Калькулятор цены лендинга</h2>
+      <p>Выберите параметры — узнайте стоимость за 10 секунд</p>
+    </div>
+    <div class="calc-box">
+      <div class="calc-form">
+        <div class="form-group">
+          <label>Тип лендинга</label>
+          <select id="calcType">
+            <option value="0">Классический (бесплатно на Старт)</option>
+            <option value="300">SaaS / Приложение (+300₽)</option>
+            <option value="400">Онлайн-курс (+400₽)</option>
+            <option value="500">Мероприятие (+500₽)</option>
+            <option value="350">Физический продукт (+350₽)</option>
+            <option value="250">Портфолио (+250₽)</option>
+            <option value="200">Lead Magnet (+200₽)</option>
+            <option value="450">HR / Вакансии (+450₽)</option>
+            <option value="600">Краудфандинг (+600₽)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Количество блоков</label>
+          <select id="calcBlocks">
+            <option value="0">3 блока (базовый)</option>
+            <option value="200" selected>5 блоков (стандарт)</option>
+            <option value="400">8 блоков (расширенный)</option>
+            <option value="600">12 блоков (максимальный)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Языки</label>
+          <select id="calcLang">
+            <option value="0">Только русский</option>
+            <option value="300">Русский + English (+300₽)</option>
+            <option value="600">3 языка (+600₽)</option>
+            <option value="900">5 языков (+900₽)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Стиль</label>
+          <select id="calcStyle">
+            <option value="0">Минимализм / Корпоративный</option>
+            <option value="200">Премиум / Креативный (+200₽)</option>
+            <option value="100">Яркий / Тёмный (+100₽)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Срочность</label>
+          <select id="calcSpeed">
+            <option value="0">Обычная генерация</option>
+            <option value="150">Приоритетная (+150₽)</option>
+            <option value="300">Молниеносная (+300₽)</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="label">Итого</div>
+        <div class="calc-price" id="calcPrice">200₽</div>
+        <div class="calc-period">в месяц</div>
+        <div class="calc-breakdown" id="calcBreakdown"></div>
+        <button class="btn-primary" style="width:100%" onclick="orderCalc()">Оформить за эту цену</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <div class="badge">🎨 Готовые шаблоны</div>
+      <h2>Посмотрите примеры</h2>
+      <p>6 готовых лендингов — откройте любой и используйте как основу</p>
+    </div>
+    <div class="cards-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section id="video" style="background:linear-gradient(180deg,var(--bg),var(--surface))">
+  <div class="container">
+    <div class="section-head">
+      <div class="badge">🎓 Обучение</div>
+      <h2>Видео-уроки</h2>
+      <p>Как создавать продающие лендинги — смотрите и учитесь</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card" data-video="3PHXvlpOkf4">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/3PHXvlpOkf4/hqdefault.jpg" onerror="this.style.display='none'">
+          <div class="play">▶</div>
+          <div class="video-duration">2:20:00</div>
+        </div>
+        <div class="video-info"><h3>HTML для начинающих</h3><p>Полный курс</p></div>
+      </div>
+      <div class="video-card" data-video="PkZNo7MFNFg">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/PkZNo7MFNFg/hqdefault.jpg" onerror="this.style.display='none'">
+          <div class="play">▶</div>
+          <div class="video-duration">3:30:00</div>
+        </div>
+        <div class="video-info"><h3>JavaScript полный курс</h3><p>От переменных до DOM</p></div>
+      </div>
+      <div class="video-card" data-video="pQN-pnXPaVg">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/pQN-pnXPaVg/hqdefault.jpg" onerror="this.style.display='none'">
+          <div class="play">▶</div>
+          <div class="video-duration">1:50:00</div>
+        </div>
+        <div class="video-info"><h3>Веб-дизайн и вёрстка</h3><p>CSS, адаптив, макеты</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="types">
   <div class="container">
     <div class="section-head">
       <div class="badge">🎯 9 типов</div>
       <h2>Любой тип лендинга</h2>
-      <p>От классической посадочной до краудфандинга — AI подберёт структуру под вашу задачу</p>
+      <p>От классической посадочной до краудфандинга</p>
     </div>
     <div class="cards-grid">
-      <div class="card" data-type="classic"><div class="card-icon">🛍️</div><h3>Классический</h3><p>Услуги и товары. Универсальная структура для любого бизнеса.</p></div>
-      <div class="card" data-type="saas"><div class="card-icon">💻</div><h3>SaaS / Приложение</h3><p>Посадочная для цифровых продуктов с фокусом на функции.</p></div>
-      <div class="card" data-type="course"><div class="card-icon">🎓</div><h3>Онлайн-курс</h3><p>Вебинары, марафоны, обучение. Программа, спикеры, цены.</p></div>
-      <div class="card" data-type="event"><div class="card-icon">🎤</div><h3>Мероприятие</h3><p>Конференции, ивенты. Программа, спикеры, регистрация.</p></div>
-      <div class="card" data-type="product"><div class="card-icon">📦</div><h3>Продукт</h3><p>Физические товары. Галерея, характеристики, отзывы.</p></div>
-      <div class="card" data-type="portfolio"><div class="card-icon">🎨</div><h3>Портфолио</h3><p>Для фрилансеров и агентств. Кейсы, навыки, контакты.</p></div>
-      <div class="card" data-type="lead"><div class="card-icon">🎁</div><h3>Lead Magnet</h3><p>Сбор лидов через бесплатный материал. Воронка продаж.</p></div>
-      <div class="card" data-type="hr"><div class="card-icon">💼</div><h3>HR / Вакансии</h3><p>Employer branding. Вакансии, культура, преимущества.</p></div>
-      <div class="card" data-type="crowd"><div class="card-icon">🚀</div><h3>Краудфандинг</h3><p>Сбор средств. Цель, прогресс, награды, история проекта.</p></div>
+      <div class="card" data-type="classic"><div class="card-icon">🛍️</div><h3>Классический</h3><p>Услуги и товары</p></div>
+      <div class="card" data-type="saas"><div class="card-icon">💻</div><h3>SaaS</h3><p>Приложения</p></div>
+      <div class="card" data-type="course"><div class="card-icon">🎓</div><h3>Онлайн-курс</h3><p>Обучение</p></div>
+      <div class="card" data-type="event"><div class="card-icon">🎤</div><h3>Мероприятие</h3><p>Конференции</p></div>
+      <div class="card" data-type="product"><div class="card-icon">📦</div><h3>Продукт</h3><p>Товары</p></div>
+      <div class="card" data-type="portfolio"><div class="card-icon">🎨</div><h3>Портфолио</h3><p>Для фрилансеров</p></div>
+      <div class="card" data-type="lead"><div class="card-icon">🎁</div><h3>Lead Magnet</h3><p>Сбор лидов</p></div>
+      <div class="card" data-type="hr"><div class="card-icon">💼</div><h3>HR</h3><p>Вакансии</p></div>
+      <div class="card" data-type="crowd"><div class="card-icon">🚀</div><h3>Краудфандинг</h3><p>Сбор средств</p></div>
     </div>
   </div>
 </section>
@@ -385,13 +594,13 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
     <div class="section-head">
       <div class="badge">⚙️ Процесс</div>
       <h2>Как это работает</h2>
-      <p>Четыре простых шага от идеи до публикации</p>
+      <p>Четыре простых шага</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="step-num">1</div><h3>Опишите проект</h3><p>Расскажите AI о вашем бизнесе в 1-2 предложениях. Выберите тип, сегмент, стиль.</p></div>
-      <div class="step"><div class="step-num">2</div><h3>AI генерирует</h3><p>Анализирует нишу, пишет продающие тексты, подбирает дизайн и структуру.</p></div>
-      <div class="step"><div class="step-num">3</div><h3>Редактируйте</h3><p>Живое превью обновляется в реальном времени. Меняйте тексты, стиль, блоки.</p></div>
-      <div class="step"><div class="step-num">4</div><h3>Публикуйте</h3><p>Скачайте HTML, опубликуйте на нашем домене или экспортируйте в WordPress.</p></div>
+      <div class="step"><div class="step-num">1</div><h3>Опишите проект</h3><p>Расскажите AI о бизнесе</p></div>
+      <div class="step"><div class="step-num">2</div><h3>AI генерирует</h3><p>Пишет продающие тексты</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Редактируйте</h3><p>Меняйте в реальном времени</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Публикуйте</h3><p>Скачайте HTML</p></div>
     </div>
   </div>
 </section>
@@ -401,46 +610,41 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
     <div class="section-head">
       <div class="badge">💎 Тарифы</div>
       <h2>Прозрачные цены</h2>
-      <p>Начните бесплатно, масштабируйтесь по мере роста</p>
+      <p>Начните бесплатно</p>
     </div>
     <div class="pricing-grid">
       <div class="price-card">
         <div class="price-name">Старт</div>
         <div class="price-value">0₽<span>/мес</span></div>
-        <div class="price-desc">Для знакомства с платформой</div>
+        <div class="price-desc">Для знакомства</div>
         <ul class="price-features">
           <li>3 лендинга в месяц</li>
           <li>Базовые шаблоны</li>
           <li>Экспорт в HTML</li>
-          <li>Поддомен лендингпро.рф</li>
         </ul>
         <button class="price-btn" onclick="selectPlan('start')">Начать бесплатно</button>
       </div>
       <div class="price-card featured">
         <div class="price-name">Про</div>
         <div class="price-value">990₽<span>/мес</span></div>
-        <div class="price-desc">Для фрилансеров и малого бизнеса</div>
+        <div class="price-desc">Для фрилансеров</div>
         <ul class="price-features">
           <li>Безлимит лендингов</li>
           <li>Все 9 типов и стили</li>
           <li>Свой домен</li>
-          <li>AI-копирайтинг без лимитов</li>
-          <li>Интеграции (CRM, Telegram)</li>
-          <li>Приоритетная поддержка</li>
+          <li>AI без лимитов</li>
         </ul>
         <button class="price-btn" onclick="selectPlan('pro')">Выбрать Про</button>
       </div>
       <div class="price-card">
         <div class="price-name">Бизнес</div>
         <div class="price-value">2990₽<span>/мес</span></div>
-        <div class="price-desc">Для агентств и команд</div>
+        <div class="price-desc">Для команд</div>
         <ul class="price-features">
-          <li>Всё из тарифа Про</li>
+          <li>Всё из Про</li>
           <li>10 пользователей</li>
-          <li>White-label (ваш бренд)</li>
+          <li>White-label</li>
           <li>API доступ</li>
-          <li>A/B тестирование</li>
-          <li>Персональный менеджер</li>
         </ul>
         <button class="price-btn" onclick="selectPlan('business')">Связаться</button>
       </div>
@@ -453,69 +657,72 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
     <div class="footer-grid">
       <div class="footer-col">
         <div class="logo" style="margin-bottom:14px"><div class="logo-icon">⚡</div><span>ЛендингПро</span></div>
-        <p style="color:var(--muted);font-size:13px;max-width:300px">AI-генератор лендингов мирового уровня. Создавайте продающие сайты за минуты, а не недели.</p>
-        <p style="color:var(--muted);font-size:13px;margin-top:14px">© 2026 Ной Технологии. Автор: Сухоруков Сергей Евгеньевич. Все права защищены.</p>
+        <p style="color:var(--muted);font-size:13px;max-width:300px">AI-генератор лендингов. © 2026 Сергей Сухоруков. Все права защищены.</p>
       </div>
       <div class="footer-col">
         <h4>Продукт</h4>
-        <a href="#generator">Генератор</a><a href="#types">Шаблоны</a><a href="#">Интеграции</a><a href="#pricing">Цены</a>
+        <a href="#generator">Генератор</a>
+        <a href="#gallery">Шаблоны</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#pricing">Цены</a>
       </div>
       <div class="footer-col">
-        <h4>Компания</h4>
-        <a href="#">О нас</a><a href="#">Блог</a><a href="#">Карьера</a><a href="#">Контакты</a>
+        <h4>Обучение</h4>
+        <a href="#video">Видео-уроки</a>
+        <a href="#how">Как работает</a>
+        <a href="https://developer.mozilla.org/ru/" target="_blank">MDN</a>
+        <a href="https://habr.com/ru/hubs/webdev/" target="_blank">Хабр</a>
       </div>
       <div class="footer-col">
         <h4>Поддержка</h4>
-        <a href="#">Документация</a><a href="#">FAQ</a><a href="#">Telegram</a><a href="#">support@landingpro.ru</a>
+        <a href="#" onclick="openChat();return false;">Чат-ассистент</a>
+        <a href="#how">FAQ</a>
+        <a href="mailto:sukhorukov19807580@gmail.com">support@landingpro.ru</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <div>© 2026 ЛендингПро. Все права защищены.</div>
-      <div class="socials">
-        <a href="#" title="Telegram">✈</a>
-        <a href="#" title="VK">VK</a>
-        <a href="#" title="YouTube">▶</a>
-      </div>
+      <div>© 2026 ЛендингПро. Сергей Сухоруков. Все права защищены. Ст. 146 УК РФ.</div>
+      <div>Сделано в России 🇷🇺</div>
     </div>
   </div>
 </footer>
 
+<button class="chat-fab" id="chatFab" onclick="toggleChat()">💬<span class="notif" id="chatNotif">1</span></button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="avatar">🤖</div>
+    <div><h4>Ассистент ЛендингПро</h4><small>онлайн</small></div>
+    <button class="close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">Привет! 👋 Я ассистент ЛендингПро. Помогу создать лендинг, рассчитать стоимость. Спрашивайте!</div>
+  </div>
+  <div class="chat-quick">
+    <button onclick="quickAsk('Как создать лендинг?')">Как создать?</button>
+    <button onclick="quickAsk('Сколько стоит?')">Сколько стоит?</button>
+    <button onclick="quickAsk('Какие шаблоны?')">Шаблоны</button>
+    <button onclick="quickAsk('Тарифы?')">Тарифы</button>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Ваш вопрос..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">➤</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
-<div class="loader-overlay" id="loader"><div class="loader"></div><div class="loader-text" id="loaderText">AI анализирует нишу...</div></div>
+<div class="loader-overlay" id="loader"><div class="loader"></div><div class="loader-text" id="loaderText">AI пишет тексты...</div></div>
 
 <div class="modal" id="demoModal">
   <div class="modal-content large">
     <button class="modal-close" onclick="closeModal('demoModal')">✕</button>
-    <h2>📺 Демо лендинга</h2>
-    <p>Пример лендинга онлайн-школы английского, созданного за 60 секунд:</p>
+    <h2>📺 Демо</h2>
+    <p>Пример лендинга за 60 секунд:</p>
     <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin:20px 0">
-      <h3 style="font-size:22px;margin-bottom:12px;color:var(--accent)">🎓 EnglishPro — английский с носителями</h3>
-      <p style="color:var(--text);line-height:1.7;margin-bottom:16px">Разговорный английский для взрослых. Индивидуальный подход, гибкий график, гарантия результата за 90 дней или вернём деньги.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">
-        <span style="padding:6px 12px;background:rgba(139,92,246,0.1);border:1px solid var(--accent);border-radius:6px;font-size:12px">✓ Носители языка</span>
-        <span style="padding:6px 12px;background:rgba(139,92,246,0.1);border:1px solid var(--accent);border-radius:6px;font-size:12px">✓ Гибкий график</span>
-        <span style="padding:6px 12px;background:rgba(139,92,246,0.1);border:1px solid var(--accent);border-radius:6px;font-size:12px">✓ Гарантия 90 дней</span>
-        <span style="padding:6px 12px;background:rgba(139,92,246,0.1);border:1px solid var(--accent);border-radius:6px;font-size:12px">✓ 2000+ выпускников</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
-        <div style="padding:16px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border)">
-          <div style="font-size:24px;margin-bottom:8px">⚡</div>
-          <div style="font-weight:700;margin-bottom:4px">Быстрый результат</div>
-          <div style="font-size:12px;color:var(--muted)">Первые разговоры через 2 недели</div>
-        </div>
-        <div style="padding:16px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border)">
-          <div style="font-size:24px;margin-bottom:8px">🎯</div>
-          <div style="font-weight:700;margin-bottom:4px">Индивидуально</div>
-          <div style="font-size:12px;color:var(--muted)">Программа под ваш уровень</div>
-        </div>
-        <div style="padding:16px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border)">
-          <div style="font-size:24px;margin-bottom:8px">💎</div>
-          <div style="font-weight:700;margin-bottom:4px">Премиум качество</div>
-          <div style="font-size:12px;color:var(--muted)">Сертифицированные преподаватели</div>
-        </div>
-      </div>
+      <h3 style="font-size:22px;margin-bottom:12px;color:var(--accent)">🎓 EnglishPro</h3>
+      <p style="color:var(--text);line-height:1.7;margin-bottom:16px">Разговорный английский. Гарантия 90 дней.</p>
+      <button class="btn-primary" style="width:100%">Записаться</button>
     </div>
-    <button class="btn-primary" style="width:100%" onclick="closeModal('demoModal');scrollToGenerator()">Попробовать самому</button>
+    <button class="btn-primary" style="width:100%" onclick="closeModal('demoModal');scrollToGenerator()">Попробовать</button>
   </div>
 </div>
 
@@ -523,33 +730,44 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('planModal')">✕</button>
     <h2 id="planTitle">Тариф</h2>
-    <p id="planDesc">Описание тарифа</p>
-    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin:20px 0">
-      <p style="color:var(--text);font-weight:600;margin-bottom:16px">📝 Регистрация на платформе:</p>
-      <div class="modal-form" style="margin-top:0">
-        <input type="text" placeholder="Ваше имя" id="regName">
-        <input type="email" placeholder="Email" id="regEmail">
-        <input type="tel" placeholder="Телефон" id="regPhone">
-        <input type="password" placeholder="Придумайте пароль" id="regPass">
-        <button class="btn-primary" onclick="submitRegistration()" style="margin-top:8px">Зарегистрироваться</button>
-      </div>
-    </div>
+    <p id="planDesc">Описание</p>
+    <form class="modal-form" id="regForm" action="https://formsubmit.co/sukhorukov19807580@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Регистрация ЛендингПро">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="tariff" id="regTariff" value="">
+      <input type="text" name="Имя" placeholder="Имя" id="regName" required>
+      <input type="email" name="Email" placeholder="Email" id="regEmail" required>
+      <input type="tel" name="Телефон" placeholder="Телефон" id="regPhone">
+      <button type="submit" class="btn-primary">Зарегистрироваться</button>
+    </form>
   </div>
 </div>
 
-<div class="modal" id="successModal">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeModal('successModal')">✕</button>
-    <div class="success-box">
-      <div class="icon">✅</div>
-      <h3 id="successTitle">Готово!</h3>
-      <p id="successText">Действие выполнено успешно.</p>
-      <button class="btn-primary" onclick="closeModal('successModal')">Отлично</button>
-    </div>
+<div class="modal" id="videoModal">
+  <div class="modal-content" style="padding:0;background:#000;max-width:900px;position:relative">
+    <button class="modal-close" onclick="closeModal('videoModal')">✕</button>
+    <iframe id="videoFrame" src="" style="width:100%;aspect-ratio:16/9;border:0;display:block" allowfullscreen></iframe>
   </div>
 </div>
 
 <script>
+/**
+ * ============================================================
+ * ЛЕНДИНГПРО v1.0 — AI-ГЕНЕРАТОР ЛЕНДИНГОВ
+ * ============================================================
+ * © 2026 Сергей Сухоруков. Все права защищены.
+ * 
+ * Этот код — интеллектуальная собственность автора.
+ * Копирование, распространение, модификация без разрешения
+ * запрещены и преследуются по ст. 146 УК РФ.
+ * 
+ * Автор: Сергей Сухоруков
+ * Email: sukhорukov19807580@gmail.com
+ * ============================================================
+ */
+
+const GIGACHAT_API_KEY='';
+
 document.querySelectorAll('.checkboxes').forEach(group=>{
   group.querySelectorAll('.checkbox').forEach(cb=>{
     cb.addEventListener('click',e=>{
@@ -558,46 +776,163 @@ document.querySelectorAll('.checkboxes').forEach(group=>{
     });
   });
 });
+
 document.querySelectorAll('.color-chip').forEach(c=>{
   c.addEventListener('click',()=>{
     document.querySelectorAll('.color-chip').forEach(x=>x.classList.remove('active'));
     c.classList.add('active');updatePreview();
   });
 });
-['eTitle','eSubtitle','eCta','eDesc','eStyle'].forEach(id=>{
+
+let videoSource='youtube';
+document.querySelectorAll('.video-source-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.video-source-btn').forEach(b=>{b.classList.remove('active');b.style.background='var(--bg2)';b.style.border='1px solid var(--border)';b.style.color='var(--muted)';});
+    btn.classList.add('active');btn.style.background='var(--grad)';btn.style.border='none';btn.style.color='#fff';
+    videoSource=btn.dataset.src;
+    const input=document.getElementById('eVideoUrl');
+    if(videoSource==='youtube')input.placeholder='https://youtube.com/watch?v=...';
+    else if(videoSource==='vk')input.placeholder='https://vk.com/video-XXXXX_XXXXX';
+    else if(videoSource==='rutube')input.placeholder='https://rutube.ru/video/XXXXX/';
+  });
+});
+
+['eTitle','eSubtitle','eCta','eDesc','eStyle','eVideoUrl'].forEach(id=>{
   document.getElementById(id).addEventListener('input',updatePreview);
 });
+
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2500);}
 function scrollToGenerator(){document.getElementById('generator').scrollIntoView({behavior:'smooth'});}
 function showDemo(){document.getElementById('demoModal').classList.add('show');}
-function closeModal(id){document.getElementById(id).classList.remove('show');}
-function showSuccess(title,text){document.getElementById('successTitle').textContent=title;document.getElementById('successText').textContent=text;document.getElementById('successModal').classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');if(id==='videoModal')document.getElementById('videoFrame').src='';}
+
 function selectPlan(plan){
   const plans={
-    start:{title:'🚀 Тариф "Старт" — 0₽/мес',desc:'Идеально для знакомства с платформой. 3 лендинга в месяц, базовые шаблоны, экспорт в HTML, поддомен лендингпро.рф.'},
-    pro:{title:'💎 Тариф "Про" — 990₽/мес',desc:'Для фрилансеров и малого бизнеса. Безлимит лендингов, все 9 типов и стилей, свой домен, AI-копирайтинг без лимитов, интеграции с CRM и Telegram.'},
-    business:{title:'🏢 Тариф "Бизнес" — 2990₽/мес',desc:'Для агентств и команд. Всё из тарифа Про + 10 пользователей, white-label (ваш бренд), API доступ, A/B тестирование, персональный менеджер.'}
+    start:{title:'🚀 Старт — 0₽/мес',desc:'3 лендинга, базовые шаблоны, экспорт HTML.'},
+    pro:{title:'💎 Про — 990₽/мес',desc:'Безлимит, все типы, свой домен, AI без лимитов.'},
+    business:{title:'🏢 Бизнес — 2990₽/мес',desc:'Всё из Про + 10 пользователей, white-label, API.'}
   };
   document.getElementById('planTitle').textContent=plans[plan].title;
   document.getElementById('planDesc').textContent=plans[plan].desc;
+  document.getElementById('regTariff').value=plan;
   document.getElementById('planModal').classList.add('show');
 }
-function submitRegistration(){
-  const name=document.getElementById('regName').value.trim();
-  const email=document.getElementById('regEmail').value.trim();
-  if(!name||!email){toast('⚠️ Заполните имя и email');return;}
-  closeModal('planModal');
-  showSuccess('🎉 Регистрация успешна!','Добро пожаловать, '+name+'! На email '+email+' отправлено письмо с подтверждением.');
-  document.getElementById('regName').value='';document.getElementById('regEmail').value='';document.getElementById('regPhone').value='';document.getElementById('regPass').value='';
-}
+
 document.querySelectorAll('.card[data-type]').forEach(card=>{
   card.addEventListener('click',()=>{
-    const type=card.dataset.type;
-    document.getElementById('fType').value=type;
+    document.getElementById('fType').value=card.dataset.type;
     scrollToGenerator();
-    toast('✅ Тип выбран: '+card.querySelector('h3').textContent);
+    toast('✅ Тип: '+card.querySelector('h3').textContent);
   });
 });
+
+const calcEls=['calcType','calcBlocks','calcLang','calcStyle','calcSpeed'];
+const calcLabels={calcType:'Тип',calcBlocks:'Блоки',calcLang:'Языки',calcStyle:'Стиль',calcSpeed:'Срочность'};
+function updateCalc(){
+  let total=0,rows=[];
+  calcEls.forEach(id=>{
+    const el=document.getElementById(id);
+    const val=+el.value;
+    total+=val;
+    rows.push(`<div class="row"><span>${calcLabels[id]}</span><span>${val?'+ '+val+'₽':'включено'}</span></div>`);
+  });
+  document.getElementById('calcPrice').textContent=total+'₽';
+  document.getElementById('calcBreakdown').innerHTML=rows.join('');
+}
+calcEls.forEach(id=>document.getElementById(id).addEventListener('change',updateCalc));
+updateCalc();
+function orderCalc(){
+  const price=document.getElementById('calcPrice').textContent;
+  document.getElementById('planTitle').textContent='🛒 Заказ '+price+'/мес';
+  document.getElementById('planDesc').textContent='Заполните форму.';
+  document.getElementById('regTariff').value='Заказ '+price;
+  document.getElementById('planModal').classList.add('show');
+}
+
+document.querySelectorAll('.video-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    document.getElementById('videoFrame').src='https://www.youtube.com/embed/'+card.dataset.video+'?autoplay=1&rel=0';
+    document.getElementById('videoModal').classList.add('show');
+  });
+});
+
+const TEMPLATES=[
+  {name:'Онлайн-школа английского',type:'course',color:'blue',desc:'Курс с носителями'},
+  {name:'SaaS для бухгалтерии',type:'saas',color:'purple',desc:'Финтех'},
+  {name:'Портфолио дизайнера',type:'portfolio',color:'orange',desc:'UI/UX кейсы'},
+  {name:'Конференция IT-2026',type:'event',color:'green',desc:'IT-мероприятие'},
+  {name:'Кофейня «Зерно»',type:'classic',color:'red',desc:'Локальный бизнес'},
+  {name:'Гайд по фрилансу',type:'lead',color:'bw',desc:'Lead magnet'}
+];
+const galleryGrid=document.getElementById('galleryGrid');
+TEMPLATES.forEach((t,i)=>{
+  const c=document.createElement('div');
+  c.className='card';
+  c.innerHTML=`<div class="card-icon">${['🎓','💼','🎨','🎤','☕','🎁'][i]}</div><h3>${t.name}</h3><p>${t.desc}</p>`;
+  c.addEventListener('click',()=>{document.getElementById('fType').value=t.type;scrollToGenerator();toast('✅ '+t.name);});
+  galleryGrid.appendChild(c);
+});
+
+let chatOpen=false,chatBusy=false;
+function toggleChat(){chatOpen=!chatOpen;document.getElementById('chatPanel').classList.toggle('open',chatOpen);if(chatOpen)document.getElementById('chatNotif').style.display='none';}
+function openChat(){if(!chatOpen)toggleChat();}
+function quickAsk(q){document.getElementById('chatInput').value=q;sendChat();}
+function addMsg(text,who){const b=document.getElementById('chatBody');const m=document.createElement('div');m.className='msg '+who;m.textContent=text;b.appendChild(m);b.scrollTop=b.scrollHeight;}
+function addTyping(){const b=document.getElementById('chatBody');const m=document.createElement('div');m.className='msg bot typing';m.innerHTML='<div class="d"></div><div class="d"></div><div class="d"></div>';b.appendChild(m);b.scrollTop=b.scrollHeight;return m;}
+const SYS_PROMPT='Ты — ассистент ЛендингПро. Отвечай коротко на русском (2-4 предложения). Тарифы: Старт 0₽, Про 990₽/мес, Бизнес 2990₽/мес. 9 типов лендингов.';
+async function sendChat(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();
+  if(!text||chatBusy)return;
+  input.value='';
+  addMsg(text,'user');
+  chatBusy=true;
+  const typing=addTyping();
+  try{
+    const url='https://text.pollinations.ai/'+encodeURIComponent(SYS_PROMPT+' Вопрос: '+text+' Ответ:')+'?model=openai';
+    const res=await fetch(url);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const answer=await res.text();
+    typing.remove();
+    addMsg(answer.trim()||'Не получил ответ.','bot');
+  }catch(e){
+    typing.remove();
+    addMsg('⚠️ AI недоступен. Напишите на support@landingpro.ru','bot');
+  }
+  chatBusy=false;
+}
+
+async function generateAITexts(description,type,segment,lang){
+  const typeNames={classic:'классический лендинг',saas:'лендинг для SaaS',course:'лендинг для курса',event:'лендинг для мероприятия',product:'лендинг для продукта',portfolio:'портфолио',lead:'лендинг для лидов',hr:'лендинг для вакансий',crowd:'лендинг для краудфандинга'};
+  const segmentNames={solo:'фрилансеры',small:'малый бизнес',mid:'средний бизнес',startup:'стартапы',agency:'агентства',corp:'корпорации',info:'инфобизнес',ngo:'НКО'};
+  const langNames={ru:'русский',en:'английский',es:'испанский',de:'немецкий',fr:'французский'};
+  const prompt=`Создай продающий лендинг на ${langNames[lang]||'русском'} для: ${description}
+Тип: ${typeNames[type]||'лендинг'}
+Аудитория: ${segmentNames[segment]||'бизнес'}
+Ответ строго JSON: {"title":"заголовок 5-8 слов","subtitle":"подзаголовок","description":"описание 2-3 предложения","cta":"текст кнопки"}`;
+  if(GIGACHAT_API_KEY){
+    try{
+      const res=await fetch('https://gigachat.devices.sberbank.ru/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+GIGACHAT_API_KEY},body:JSON.stringify({model:'GigaChat',messages:[{role:'user',content:prompt}],temperature:0.7,max_tokens:500})});
+      if(res.ok){const data=await res.json();return parseAIResponse(data.choices[0].message.content);}
+    }catch(e){}
+  }
+  try{
+    const url='https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai&json=true';
+    const res=await fetch(url);
+    if(!res.ok)throw new Error();
+    return parseAIResponse(await res.text());
+  }catch(e){return null;}
+}
+
+function parseAIResponse(text){
+  try{
+    const jsonMatch=text.match(/\{[\s\S]*?\}/);
+    if(!jsonMatch)return null;
+    const json=JSON.parse(jsonMatch[0]);
+    return{title:json.title||'',subtitle:json.subtitle||'',desc:json.description||'',cta:json.cta||'Узнать больше'};
+  }catch(e){return null;}
+}
+
 const PALETTES={
   blue:{p:'#3b82f6',s:'#06b6d4',bg:'#eff6ff',text:'#1e3a8a'},
   green:{p:'#10b981',s:'#84cc16',bg:'#ecfdf5',text:'#064e3b'},
@@ -606,178 +941,128 @@ const PALETTES={
   red:{p:'#ef4444',s:'#1f2937',bg:'#fef2f2',text:'#7f1d1d'},
   bw:{p:'#111827',s:'#6b7280',bg:'#f9fafb',text:'#111827'}
 };
+
 const CONTENT={
-  classic:{title:'Решение для вашего бизнеса',sub:'Профессиональный подход к каждой задаче',desc:'Комплексные услуги, которые помогут вашему бизнесу расти. Более 10 лет опыта, тысячи довольных клиентов.',cta:'Получить консультацию'},
-  saas:{title:'Автоматизируйте рутину',sub:'Платформа, которая работает за вас',desc:'Облачное решение для управления процессами. Интеграции, аналитика, безопасность корпоративного уровня.',cta:'Попробовать бесплатно'},
-  course:{title:'Освойте новую профессию',sub:'Онлайн-обучение от практиков',desc:'Структурированная программа с домашними заданиями, обратной связью и сертификатом. Доступ навсегда.',cta:'Записаться на курс'},
-  event:{title:'Крупнейшее событие года',sub:'Присоединяйтесь к профессионалам отрасли',desc:'Два дня докладов, воркшопов и нетворкинга. 50+ спикеров, 1000+ участников.',cta:'Зарегистрироваться'},
-  product:{title:'Товар, который меняет правила',sub:'Качество, которое чувствуется',desc:'Премиальные материалы, продуманный дизайн, гарантия 2 года. Доставка по всей России.',cta:'Заказать сейчас'},
-  portfolio:{title:'Дизайнер с характером',sub:'Создаю продукты, которыми пользуются',desc:'5+ лет опыта, 80+ завершённых проектов. Работаю с брендами, стартапами и агентствами.',cta:'Связаться со мной'},
-  lead:{title:'Бесплатный гайд по теме',sub:'Получите ценный материал за email',desc:'PDF на 40 страниц с чек-листами, шаблонами и кейсами. Без спама, только польза.',cta:'Скачать гайд'},
-  hr:{title:'Работайте в команде мечты',sub:'Мы строим будущее вместе',desc:'Сильная культура, конкурентная зарплата, ДМС, обучение за счёт компании. Открытые вакансии.',cta:'Смотреть вакансии'},
-  crowd:{title:'Помогите проекту взлететь',sub:'Вместе мы сделаем это реальностью',desc:'Инновационный продукт, который изменит рынок. Собрано 60% от цели, осталось 15 дней.',cta:'Поддержать проект'}
+  classic:{title:'Решение для бизнеса',sub:'Профессиональный подход',desc:'Услуги для роста бизнеса. 10+ лет опыта.',cta:'Консультация'},
+  saas:{title:'Автоматизируйте рутину',sub:'Платформа работает за вас',desc:'Облачное решение с интеграциями.',cta:'Попробовать'},
+  course:{title:'Освойте профессию',sub:'Обучение от практиков',desc:'Программа с сертификатом.',cta:'Записаться'},
+  event:{title:'Событие года',sub:'Профессионалы отрасли',desc:'Доклады, воркшопы, нетворкинг.',cta:'Регистрация'},
+  product:{title:'Товар меняет правила',sub:'Качество чувствуется',desc:'Премиум материалы, гарантия 2 года.',cta:'Заказать'},
+  portfolio:{title:'Дизайнер с характером',sub:'Продукты которыми пользуются',desc:'5+ лет, 80+ проектов.',cta:'Связаться'},
+  lead:{title:'Бесплатный гайд',sub:'Ценный материал за email',desc:'PDF с чек-листами и кейсами.',cta:'Скачать'},
+  hr:{title:'Команда мечты',sub:'Строим будущее',desc:'ДМС, обучение, зарплата.',cta:'Вакансии'},
+  crowd:{title:'Помогите взлететь',sub:'Вместе сделаем',desc:'Собрано 60%, осталось 15 дней.',cta:'Поддержать'}
 };
+
 function parseDescription(desc,type){
   if(!desc)return CONTENT[type];
   const d=desc.toLowerCase();
-  let title=CONTENT[type].title,sub=CONTENT[type].sub,description=CONTENT[type].desc,cta=CONTENT[type].cta;
-  if(d.includes('английск')||d.includes('english')||d.includes('язык')){title='Английский, который работает';sub='Разговорный английский для взрослых с носителями языка';description='Индивидуальные занятия с сертифицированными преподавателями. Гибкий график, гарантия результата за 90 дней или вернём деньги.';cta='Записаться на пробный урок';}
-  else if(d.includes('курс')||d.includes('обучен')||d.includes('школ')){title='Освойте востребованную профессию';sub='Практическое обучение от экспертов индустрии';description='Структурированная программа с домашними заданиями, обратной связью и сертификатом. Доступ к материалам навсегда.';cta='Начать обучение';}
-  else if(d.includes('магазин')||d.includes('товар')||d.includes('продаж')){title='Товары, которые выбирают тысячи';sub='Качество, проверенное временем';description='Широкий ассортимент, быстрая доставка по всей России, гарантия качества и удобный возврат.';cta='Перейти в каталог';}
-  else if(d.includes('услуг')||d.includes('сервис')){title='Профессиональные услуги для вас';sub='Решаем задачи любой сложности';description='Команда экспертов с многолетним опытом. Индивидуальный подход, прозрачные цены, гарантия результата.';cta='Получить консультацию';}
-  else if(d.includes('приложен')||d.includes('app')||d.includes('saas')){title='Ваш бизнес в одном приложении';sub='Автоматизация, которая экономит время и деньги';description='Мощная платформа для управления процессами. Интеграции с популярными сервисами, аналитика в реальном времени.';cta='Попробовать бесплатно';}
-  else if(d.includes('портфолио')||d.includes('дизайнер')||d.includes('фриланс')){title='Создаю цифровой опыт, который запоминается';sub='Дизайнер / Разработчик с опытом 5+ лет';description='80+ завершённых проектов для брендов, стартапов и агентств. Работаю на результат, а не на процесс.';cta='Посмотреть работы';}
-  else if(d.includes('мероприят')||d.includes('конференц')||d.includes('ивент')){title='Событие, которое нельзя пропустить';sub='Присоединяйтесь к лидерам отрасли';description='Два дня докладов, воркшопов и нетворкинга. 50+ спикеров, 1000+ участников, незабываемая атмосфера.';cta='Зарегистрироваться';}
-  else if(d.includes('ваканс')||d.includes('работ')||d.includes('команд')){title='Работайте там, где растут';sub='Сильная команда, интересные задачи, конкурентная зарплата';description='Мы строим будущее вместе. ДМС, обучение за счёт компании, гибкий график, современный офис.';cta='Смотреть вакансии';}
-  return {title,sub,desc:description,cta};
+  let t=CONTENT[type].title,s=CONTENT[type].sub,dd=CONTENT[type].desc,c=CONTENT[type].cta;
+  if(d.includes('английск')||d.includes('english')){t='Английский который работает';s='Разговорный с носителями';dd='Индивидуальные занятия, гарантия 90 дней.';c='Пробный урок';}
+  else if(d.includes('курс')||d.includes('школ')){t='Освойте профессию';s='Практическое обучение';dd='Программа с сертификатом.';c='Начать';}
+  else if(d.includes('магазин')||d.includes('товар')){t='Товары которые выбирают';s='Качество проверено';dd='Ассортимент, доставка, гарантия.';c='Каталог';}
+  else if(d.includes('услуг')||d.includes('сервис')){t='Профессиональные услуги';s='Решаем задачи';dd='Эксперты, прозрачные цены.';c='Консультация';}
+  else if(d.includes('портфолио')||d.includes('дизайнер')){t='Цифровой опыт';s='Дизайнер 5+ лет';dd='80+ проектов.';c='Работы';}
+  return {title:t,sub:s,desc:dd,cta:c};
 }
+
+function extractVideoId(url,source){
+  if(!url)return null;
+  try{
+    if(source==='youtube'){const m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);return m?m[1]:null;}
+    if(source==='vk'){const m=url.match(/video(-?\d+)_(\d+)/);return m?{oid:m[1],id:m[2]}:null;}
+    if(source==='rutube'){const m=url.match(/rutube\.ru\/video\/([a-f0-9]+)/);return m?m[1]:null;}
+  }catch(e){}
+  return null;
+}
+
+function getVideoEmbed(url,source){
+  const id=extractVideoId(url,source);
+  if(!id)return null;
+  if(source==='youtube')return 'https://www.youtube.com/embed/'+id+'?rel=0';
+  if(source==='vk')return 'https://vk.com/video_ext.php?oid='+id.oid+'&id='+id.id+'&hd=2';
+  if(source==='rutube')return 'https://rutube.ru/play/embed/'+id;
+  return null;
+}
+
 let currentData=null;
-document.getElementById('genBtn').addEventListener('click',()=>{
+document.getElementById('genBtn').addEventListener('click',async()=>{
   const desc=document.getElementById('fDesc').value.trim();
   if(!desc){toast('⚠️ Опишите проект');return;}
-  const loaderTexts=['AI анализирует нишу...','Подбираю структуру...','Пишу продающие тексты...','Собираю дизайн...','Финальная проверка...'];
+  const loaderTexts=['AI анализирует...','Пишет тексты...','Собирает дизайн...','Проверка...'];
   let step=0;
-  const loaderInterval=setInterval(()=>{step=(step+1)%loaderTexts.length;document.getElementById('loaderText').textContent=loaderTexts[step];},800);
+  const iv=setInterval(()=>{step=(step+1)%loaderTexts.length;document.getElementById('loaderText').textContent=loaderTexts[step];},800);
   document.getElementById('loader').classList.add('show');
-  setTimeout(()=>{
-    clearInterval(loaderInterval);
-    const type=document.getElementById('fType').value;
-    const style=document.getElementById('fStyle').value;
-    const color=document.getElementById('fColor').value;
-    const blocks=[...document.querySelectorAll('#fBlocks input:checked')].map(i=>i.value);
-    const c=parseDescription(desc,type);
-    currentData={title:c.title,subtitle:c.sub,desc:c.desc,cta:c.cta,type,style,color,blocks,segment:document.getElementById('fSegment').value,lang:document.getElementById('fLang').value,originalDesc:desc};
+  const type=document.getElementById('fType').value;
+  const segment=document.getElementById('fSegment').value;
+  const lang=document.getElementById('fLang').value;
+  const style=document.getElementById('fStyle').value;
+  const color=document.getElementById('fColor').value;
+  const blocks=[...document.querySelectorAll('#fBlocks input:checked')].map(i=>i.value);
+  const aiTexts=await generateAITexts(desc,type,segment,lang);
+  const c=aiTexts||parseDescription(desc,type);
+  clearInterval(iv);
+  currentData={title:c.title,subtitle:c.sub,desc:c.desc,cta:c.cta,type,style,color,blocks,segment,lang,originalDesc:desc};
+  document.getElementById('eTitle').value=currentData.title;
+  document.getElementById('eSubtitle').value=currentData.subtitle;
+  document.getElementById('eCta').value=currentData.cta;
+  document.getElementById('eDesc').value=currentData.desc;
+  document.getElementById('eStyle').value=currentData.style;
+  document.querySelectorAll('#eColors .color-chip').forEach(c=>c.classList.toggle('active',c.dataset.color===currentData.color));
+  document.querySelectorAll('#eBlocks input').forEach(i=>{i.checked=currentData.blocks.includes(i.value);i.parentElement.classList.toggle('checked',i.checked);});
+  document.getElementById('editor').style.display='grid';
+  document.getElementById('previewEmpty').style.display='none';
+  document.getElementById('previewFrame').style.display='block';
+  updatePreview();
+  document.getElementById('loader').classList.remove('show');
+  document.getElementById('editor').scrollIntoView({behavior:'smooth',block:'start'});
+  toast('✅ Лендинг сгенерирован AI');
+});
+
+document.getElementById('btnRegenText').addEventListener('click',async()=>{
+  if(!currentData){toast('⚠️ Сначала сгенерируйте');return;}
+  toast('🔄 AI перегенерирует...');
+  const aiTexts=await generateAITexts(currentData.originalDesc,currentData.type,currentData.segment,currentData.lang);
+  if(aiTexts){
+    currentData.title=aiTexts.title;currentData.subtitle=aiTexts.subtitle;currentData.desc=aiTexts.desc;currentData.cta=aiTexts.cta;
     document.getElementById('eTitle').value=currentData.title;
     document.getElementById('eSubtitle').value=currentData.subtitle;
     document.getElementById('eCta').value=currentData.cta;
     document.getElementById('eDesc').value=currentData.desc;
-    document.getElementById('eStyle').value=currentData.style;
-    document.querySelectorAll('#eColors .color-chip').forEach(c=>c.classList.toggle('active',c.dataset.color===currentData.color));
-    document.querySelectorAll('#eBlocks input').forEach(i=>{i.checked=currentData.blocks.includes(i.value);i.parentElement.classList.toggle('checked',i.checked);});
-    document.getElementById('editor').style.display='grid';
-    document.getElementById('previewEmpty').style.display='none';
-    document.getElementById('previewFrame').style.display='block';
-    updatePreview();
-    document.getElementById('loader').classList.remove('show');
-    document.getElementById('editor').scrollIntoView({behavior:'smooth',block:'start'});
-    toast('✅ Лендинг сгенерирован');
-  },2000);
+    updatePreview();toast('✅ Тексты обновлены');
+  }else{toast('⚠️ AI не ответил');}
 });
+
 function buildLanding(d){
   const pal=PALETTES[d.color]||PALETTES.blue;
   const dark=d.style==='dark';
-  const bg=dark?'#0a0a0f':pal.bg;
-  const fg=dark?'#f4f4f5':pal.text;
-  const card=dark?'#13131a':'#ffffff';
-  const border=dark?'#2a2a35':'#e5e7eb';
+  const bg=dark?'#0a0a0f':pal.bg;const fg=dark?'#f4f4f5':pal.text;
+  const card=dark?'#13131a':'#ffffff';const border=dark?'#2a2a35':'#e5e7eb';
   const muted=dark?'#a1a1aa':'#6b7280';
   const radius=d.style==='minimal'?'6px':d.style==='creative'?'20px':'12px';
+  const videoUrl=document.getElementById('eVideoUrl')?.value||'';
+  const videoEmbed=getVideoEmbed(videoUrl,videoSource);
   let features='';
-  if(d.type==='course'){features=`<div class="feature"><div class="feature-icon">📚</div><h3>Программа</h3><p>Структурированный курс с модулями и домашними заданиями.</p></div><div class="feature"><div class="feature-icon">👨‍🏫</div><h3>Эксперты</h3><p>Преподаватели-практики с опытом 5+ лет в индустрии.</p></div><div class="feature"><div class="feature-icon">🎓</div><h3>Сертификат</h3><p>Документ о прохождении, который ценят работодатели.</p></div>`;}
-  else if(d.type==='portfolio'){features=`<div class="feature"><div class="feature-icon">🎨</div><h3>Дизайн</h3><p>Создаю визуальные решения, которые работают на бизнес.</p></div><div class="feature"><div class="feature-icon">💻</div><h3>Разработка</h3><p>Вёрстка и программирование с вниманием к деталям.</p></div><div class="feature"><div class="feature-icon">📱</div><h3>Адаптив</h3><p>Идеальное отображение на всех устройствах и экранах.</p></div>`;}
-  else if(d.type==='hr'){features=`<div class="feature"><div class="feature-icon">💰</div><h3>Зарплата</h3><p>Конкурентная оплата, премии, опционы для ключевых сотрудников.</p></div><div class="feature"><div class="feature-icon">🏥</div><h3>ДМС</h3><p>Расширенная медицинская страховка для вас и семьи.</p></div><div class="feature"><div class="feature-icon">📚</div><h3>Развитие</h3><p>Обучение за счёт компании, конференции, менторство.</p></div>`;}
-  else if(d.type==='crowd'){features=`<div class="feature"><div class="feature-icon">🎯</div><h3>Цель</h3><p>Собрать 2 000 000 ₽ на запуск производства.</p></div><div class="feature"><div class="feature-icon">📊</div><h3>Прогресс</h3><p>Уже собрано 60% от цели, осталось 15 дней.</p></div><div class="feature"><div class="feature-icon">🎁</div><h3>Награды</h3><p>Эксклюзивные бонусы для ранних поддержавших проект.</p></div>`;}
-  else{features=`<div class="feature"><div class="feature-icon">⚡</div><h3>Быстро</h3><p>Результат за считанные минуты, а не недели разработки.</p></div><div class="feature"><div class="feature-icon">🎯</div><h3>Точно в цель</h3><p>Структура и тексты подобраны под вашу нишу и аудиторию.</p></div><div class="feature"><div class="feature-icon">💎</div><h3>Качественно</h3><p>Современный дизайн уровня мировых продуктов.</p></div>`;}
+  if(d.type==='course')features=`<div class="feature"><div class="feature-icon">📚</div><h3>Программа</h3><p>Модули и задания.</p></div><div class="feature"><div class="feature-icon">👨‍🏫</div><h3>Эксперты</h3><p>Опыт 5+ лет.</p></div><div class="feature"><div class="feature-icon">🎓</div><h3>Сертификат</h3><p>Ценится работодателями.</p></div>`;
+  else if(d.type==='portfolio')features=`<div class="feature"><div class="feature-icon">🎨</div><h3>Дизайн</h3><p>Визуальные решения.</p></div><div class="feature"><div class="feature-icon">💻</div><h3>Разработка</h3><p>Внимание к деталям.</p></div><div class="feature"><div class="feature-icon">📱</div><h3>Адаптив</h3><p>Все устройства.</p></div>`;
+  else if(d.type==='hr')features=`<div class="feature"><div class="feature-icon">💰</div><h3>Зарплата</h3><p>Конкурентная.</p></div><div class="feature"><div class="feature-icon">🏥</div><h3>ДМС</h3><p>Страховка.</p></div><div class="feature"><div class="feature-icon">📚</div><h3>Развитие</h3><p>Обучение.</p></div>`;
+  else if(d.type==='crowd')features=`<div class="feature"><div class="feature-icon">🎯</div><h3>Цель</h3><p>2 000 000 ₽.</p></div><div class="feature"><div class="feature-icon">📊</div><h3>Прогресс</h3><p>60% собрано.</p></div><div class="feature"><div class="feature-icon">🎁</div><h3>Награды</h3><p>Бонусы.</p></div>`;
+  else features=`<div class="feature"><div class="feature-icon">⚡</div><h3>Быстро</h3><p>За минуты.</p></div><div class="feature"><div class="feature-icon">🎯</div><h3>Точно</h3><p>Под вашу нишу.</p></div><div class="feature"><div class="feature-icon">💎</div><h3>Качество</h3><p>Мировой уровень.</p></div>`;
   let blocks='';
-  if(d.blocks.includes('form')){blocks+=`<section style="padding:80px 24px;background:${card}"><div style="max-width:600px;margin:0 auto;text-align:center">
-    <h2 style="font-size:32px;margin-bottom:12px;color:${fg}">Оставьте заявку</h2>
-    <p style="color:${muted};margin-bottom:32px">Мы свяжемся с вами в течение часа</p>
-    <form id="leadForm" style="display:flex;flex-direction:column;gap:14px">
-      <input type="text" placeholder="Ваше имя" required style="padding:14px;border:1px solid ${border};border-radius:${radius};font-size:15px;background:${bg};color:${fg}">
-      <input type="email" placeholder="Email" required style="padding:14px;border:1px solid ${border};border-radius:${radius};font-size:15px;background:${bg};color:${fg}">
-      <input type="tel" placeholder="Телефон" style="padding:14px;border:1px solid ${border};border-radius:${radius};font-size:15px;background:${bg};color:${fg}">
-      <button type="submit" style="padding:16px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;border:none;border-radius:${radius};font-weight:700;font-size:16px;cursor:pointer">${d.cta}</button>
-    </form></div></section>`;}
-  if(d.blocks.includes('reviews')){blocks+=`<section style="padding:80px 24px;background:${bg}"><div style="max-width:1100px;margin:0 auto">
-    <h2 style="font-size:32px;text-align:center;margin-bottom:48px;color:${fg}">Отзывы клиентов</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
-      ${['Анна К.','Дмитрий П.','Елена С.'].map((n,i)=>`<div style="padding:28px;background:${card};border:1px solid ${border};border-radius:${radius}">
-        <div style="color:#fbbf24;margin-bottom:12px;font-size:18px">★★★★★</div>
-        <p style="color:${muted};margin-bottom:16px;line-height:1.6">"${['Отличный сервис, всё сделали быстро и качественно! Результат превзошёл ожидания.','Профессиональный подход, рекомендую всем. Отдельное спасибо за внимание к деталям.','Лучшее решение на рынке, пользуюсь уже год. Поддержка всегда на связи.'][i]}"</p>
-        <div style="font-weight:700;color:${fg}">${n}</div></div>`).join('')}
-    </div></div></section>`;}
-  if(d.blocks.includes('faq')){blocks+=`<section style="padding:80px 24px;background:${card}"><div style="max-width:800px;margin:0 auto">
-    <h2 style="font-size:32px;text-align:center;margin-bottom:48px;color:${fg}">Частые вопросы</h2>
-    ${['Как начать работу?','Какие гарантии вы даёте?','Можно ли вернуть деньги?','Как происходит оплата?'].map((q,i)=>`<details style="padding:20px;border:1px solid ${border};border-radius:${radius};margin-bottom:12px;background:${bg}">
-      <summary style="font-weight:700;color:${fg};cursor:pointer;font-size:16px">${q}</summary>
-      <p style="color:${muted};margin-top:12px;line-height:1.6">${['Оставьте заявку, и мы свяжемся с вами в течение часа для бесплатной консультации.','Гарантия результата или возврат 100% средств в течение 14 дней.','Да, в течение 14 дней без вопросов. Просто напишите в поддержку.','Принимаем карты, СБП, безналичный расчёт для юрлиц.'][i]}</p></details>`).join('')}
-    </div></section>`;}
-  if(d.blocks.includes('pricing')){blocks+=`<section style="padding:80px 24px;background:${bg}"><div style="max-width:1100px;margin:0 auto">
-    <h2 style="font-size:32px;text-align:center;margin-bottom:48px;color:${fg}">Тарифы</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
-      ${[['Старт','0₽/мес','Базовые функции'],['Про','990₽/мес','Всё включено'],['Бизнес','2990₽/мес','Для команд']].map(([n,p,dd])=>`<div style="padding:32px;background:${card};border:1px solid ${border};border-radius:${radius};text-align:center;transition:transform .2s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
-        <div style="font-weight:700;color:${muted};margin-bottom:12px">${n}</div>
-        <div style="font-size:36px;font-weight:800;color:${fg};margin-bottom:8px">${p}</div>
-        <p style="color:${muted};margin-bottom:24px">${dd}</p>
-        <button onclick="alert('Выбран тариф: ${n}')" style="width:100%;padding:12px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;border:none;border-radius:${radius};font-weight:700;cursor:pointer">Выбрать</button></div>`).join('')}
-    </div></div></section>`;}
-  if(d.blocks.includes('video')){blocks+=`<section style="padding:80px 24px;background:${card}"><div style="max-width:800px;margin:0 auto;text-align:center">
-    <h2 style="font-size:32px;margin-bottom:32px;color:${fg}">Смотрите, как это работает</h2>
-    <div style="aspect-ratio:16/9;background:${bg};border:1px solid ${border};border-radius:${radius};display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="this.innerHTML='<div style=\\'padding:40px;text-align:center\\'><h3 style=\\'color:${fg};margin-bottom:12px\\'>▶ Видео загружается...</h3><p style=\\'color:${muted}\\'>В полной версии здесь будет встроенное видео с YouTube или Vimeo</p></div>'">
-      <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,${pal.p},${pal.s});display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;box-shadow:0 10px 40px ${pal.p}66">▶</div>
-    </div></div></section>`;}
-  if(d.blocks.includes('timer')){blocks+=`<section style="padding:60px 24px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;text-align:center">
-    <h2 style="font-size:28px;margin-bottom:24px">⏰ Специальное предложение заканчивается через:</h2>
-    <div style="display:flex;gap:16px;justify-content:center;font-size:32px;font-weight:800" id="timer">
-      <div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="td">02</div><div style="font-size:12px;font-weight:500">дней</div></div>
-      <div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="th">14</div><div style="font-size:12px;font-weight:500">часов</div></div>
-      <div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="tm">37</div><div style="font-size:12px;font-weight:500">минут</div></div>
-      <div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="ts">45</div><div style="font-size:12px;font-weight:500">секунд</div></div>
-    </div></section>`;}
-  if(d.blocks.includes('map')){blocks+=`<section style="padding:80px 24px;background:${bg}"><div style="max-width:1100px;margin:0 auto;text-align:center">
-    <h2 style="font-size:32px;margin-bottom:32px;color:${fg}">Как нас найти</h2>
-    <div style="aspect-ratio:16/9;border-radius:${radius};overflow:hidden;border:1px solid ${border}">
-      <iframe src="https://yandex.ru/map-widget/v1/?ll=37.6173,55.7558&z=12" style="width:100%;height:100%;border:0" allowfullscreen></iframe>
-    </div>
-    <p style="color:${muted};margin-top:20px">📍 Москва, ул. Примерная, д. 1 | 📞 +7 (999) 123-45-67</p></div></section>`;}
-  if(d.blocks.includes('social')){blocks+=`<section style="padding:60px 24px;background:${card}"><div style="max-width:1100px;margin:0 auto;text-align:center">
-    <h2 style="font-size:28px;margin-bottom:32px;color:${fg}">Нам доверяют</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px">
-      ${['Сбер','Яндекс','VK','Тинькофф','МТС','Ozon'].map(n=>`<div style="padding:20px;background:${bg};border:1px solid ${border};border-radius:${radius};font-weight:700;color:${muted};transition:all .2s" onmouseover="this.style.borderColor='${pal.p}';this.style.color='${fg}'" onmouseout="this.style.borderColor='${border}';this.style.color='${muted}'">${n}</div>`).join('')}
-    </div></div></section>`;}
-  return `<!DOCTYPE html><html lang="${d.lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${d.title}</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:${bg};color:${fg};line-height:1.6}
-.hero{padding:100px 24px 80px;text-align:center;background:linear-gradient(135deg,${pal.p}15,${pal.s}15)}
-.hero h1{font-size:clamp(32px,5vw,56px);font-weight:800;margin-bottom:20px;line-height:1.1;color:${fg};letter-spacing:-0.02em}
-.hero p{font-size:clamp(16px,2vw,20px);color:${muted};max-width:600px;margin:0 auto 32px}
-.btn{display:inline-block;padding:16px 36px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;border:none;border-radius:${radius};font-weight:700;font-size:16px;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px ${pal.p}66}
-.features{padding:80px 24px;background:${card}}
-.features-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
-.feature{padding:28px;background:${bg};border:1px solid ${border};border-radius:${radius};transition:transform .2s}
-.feature:hover{transform:translateY(-4px)}
-.feature-icon{font-size:32px;margin-bottom:14px}
-.feature h3{font-size:18px;margin-bottom:10px;color:${fg}}
-.feature p{color:${muted};font-size:14px}
-@media(max-width:768px){.hero{padding:60px 20px 50px}.features-grid{grid-template-columns:1fr}}
-</style></head><body>
-<section class="hero">
-  <h1>${d.title}</h1>
-  <p>${d.subtitle}. ${d.desc}</p>
-  <button class="btn" onclick="document.getElementById('leadForm')?.scrollIntoView({behavior:'smooth'})||window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">${d.cta}</button>
-</section>
-<section class="features"><div class="features-grid">${features}</div></section>
-${blocks}
-<footer style="padding:40px 24px;text-align:center;color:${muted};font-size:13px;border-top:1px solid ${border}">© 2026 Ной Технологии. Создано с помощью ЛендингПро</footer>
-<script>
-document.getElementById('leadForm')?.addEventListener('submit',function(e){
-  e.preventDefault();
-  alert('✅ Заявка отправлена! Мы свяжемся с вами в течение часа.');
-  this.reset();
-});
-if(document.getElementById('td')){
-  let s=2*86400+14*3600+37*60+45;
-  setInterval(()=>{s--;if(s<0)s=0;const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;
-  document.getElementById('td').textContent=String(d).padStart(2,'0');
-  document.getElementById('th').textContent=String(h).padStart(2,'0');
-  document.getElementById('tm').textContent=String(m).padStart(2,'0');
-  document.getElementById('ts').textContent=String(ss).padStart(2,'0');},1000);
+  if(d.blocks.includes('form'))blocks+=`<section style="padding:80px 24px;background:${card}"><div style="max-width:600px;margin:0 auto;text-align:center"><h2 style="font-size:32px;margin-bottom:12px;color:${fg}">Оставьте заявку</h2><p style="color:${muted};margin-bottom:32px">Свяжемся в течение часа</p><form action="https://formsubmit.co/sukhorukov19807580@gmail.com" method="POST" style="display:flex;flex-direction:column;gap:14px"><input type="hidden" name="_subject" value="Заявка с лендинга"><input type="hidden" name="_captcha" value="false"><input type="text" name="Имя" placeholder="Имя" required style="padding:14px;border:1px solid ${border};border-radius:${radius};font-size:15px;background:${bg};color:${fg}"><input type="email" name="Email" placeholder="Email" required style="padding:14px;border:1px solid ${border};border-radius:${radius};font-size:15px;background:${bg};color:${fg}"><input type="tel" name="Телефон" placeholder="Телефон" style="padding:14px;border:1px solid ${border};border-radius:${radius};font-size:15px;background:${bg};color:${fg}"><button type="submit" style="padding:16px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;border:none;border-radius:${radius};font-weight:700;font-size:16px;cursor:pointer">${d.cta}</button></form></div></section>`;
+  if(d.blocks.includes('reviews'))blocks+=`<section style="padding:80px 24px;background:${bg}"><div style="max-width:1100px;margin:0 auto"><h2 style="font-size:32px;text-align:center;margin-bottom:48px;color:${fg}">Отзывы</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">${['Анна К.','Дмитрий П.','Елена С.'].map((n,i)=>`<div style="padding:28px;background:${card};border:1px solid ${border};border-radius:${radius}"><div style="color:#fbbf24;margin-bottom:12px">★★★★★</div><p style="color:${muted};margin-bottom:16px">"${['Отличный сервис!','Рекомендую.','Лучшее решение.'][i]}"</p><div style="font-weight:700;color:${fg}">${n}</div></div>`).join('')}</div></div></section>`;
+  if(d.blocks.includes('faq'))blocks+=`<section style="padding:80px 24px;background:${card}"><div style="max-width:800px;margin:0 auto"><h2 style="font-size:32px;text-align:center;margin-bottom:48px;color:${fg}">FAQ</h2>${['Как начать?','Гарантии?','Возврат?'].map((q,i)=>`<details style="padding:20px;border:1px solid ${border};border-radius:${radius};margin-bottom:12px;background:${bg}"><summary style="font-weight:700;color:${fg};cursor:pointer">${q}</summary><p style="color:${muted};margin-top:12px">${['Оставьте заявку.','Гарантия результата.','14 дней без вопросов.'][i]}</p></details>`).join('')}</div></section>`;
+  if(d.blocks.includes('pricing'))blocks+=`<section style="padding:80px 24px;background:${bg}"><div style="max-width:1100px;margin:0 auto"><h2 style="font-size:32px;text-align:center;margin-bottom:48px;color:${fg}">Тарифы</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">${[['Старт','0₽/мес','Базовые'],['Про','990₽/мес','Всё'],['Бизнес','2990₽/мес','Команды']].map(([n,p,dd])=>`<div style="padding:32px;background:${card};border:1px solid ${border};border-radius:${radius};text-align:center"><div style="font-weight:700;color:${muted};margin-bottom:12px">${n}</div><div style="font-size:36px;font-weight:800;color:${fg};margin-bottom:8px">${p}</div><p style="color:${muted};margin-bottom:24px">${dd}</p><button onclick="alert('Тариф: ${n}')" style="width:100%;padding:12px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;border:none;border-radius:${radius};font-weight:700;cursor:pointer">Выбрать</button></div>`).join('')}</div></div></section>`;
+  if(d.blocks.includes('video')){
+    let vh=videoEmbed?`<iframe src="${videoEmbed}" style="width:100%;height:100%;border:0;border-radius:${radius}" allowfullscreen></iframe>`:`<div style="text-align:center;padding:40px"><div style="font-size:48px;margin-bottom:16px">🎬</div><h3 style="color:${fg}">Добавьте ссылку на видео</h3><p style="color:${muted}">YouTube, VK или Rutube</p></div>`;
+    blocks+=`<section style="padding:80px 24px;background:${card}"><div style="max-width:800px;margin:0 auto;text-align:center"><h2 style="font-size:32px;margin-bottom:32px;color:${fg}">Как это работает</h2><div style="aspect-ratio:16/9;background:${bg};border:1px solid ${border};border-radius:${radius};overflow:hidden">${vh}</div></div></section>`;
+  }
+  if(d.blocks.includes('timer'))blocks+=`<section style="padding:60px 24px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;text-align:center"><h2 style="font-size:28px;margin-bottom:24px">⏰ Предложение через:</h2><div style="display:flex;gap:16px;justify-content:center;font-size:32px;font-weight:800;flex-wrap:wrap"><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="td">02</div><div style="font-size:12px">дней</div></div><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="th">14</div><div style="font-size:12px">часов</div></div><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="tm">37</div><div style="font-size:12px">минут</div></div><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="ts">45</div><div style="font-size:12px">секунд</div></div></div></section>`;
+  if(d.blocks.includes('map'))blocks+=`<section style="padding:80px 24px;background:${bg}"><div style="max-width:1100px;margin:0 auto;text-align:center"><h2 style="font-size:32px;margin-bottom:32px;color:${fg}">Как нас найти</h2><div style="aspect-ratio:16/9;border-radius:${radius};overflow:hidden;border:1px solid ${border}"><iframe src="https://yandex.ru/map-widget/v1/?ll=37.6173,55.7558&z=12" style="width:100%;height:100%;border:0" allowfullscreen></iframe></div><p style="color:${muted};margin-top:20px">📍 Москва | 📞 +7 (999) 123-45-67</p></div></section>`;
+  if(d.blocks.includes('benefits'))blocks+=`<section style="padding:60px 24px;background:${card}"><div style="max-width:1100px;margin:0 auto;text-align:center"><h2 style="font-size:28px;margin-bottom:32px;color:${fg}">Почему мы</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">${[['🏆','10 лет'],['👥','5000+'],['🔒','Безопасно'],['🎧','24/7']].map(([ic,t])=>`<div style="padding:20px;background:${bg};border:1px solid ${border};border-radius:${radius}"><div style="font-size:28px;margin-bottom:8px">${ic}</div><div style="font-weight:700;color:${fg}">${t}</div></div>`).join('')}</div></div></section>`;
+  return `<!DOCTYPE html><html lang="${d.lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${d.title}</title><!-- © 2026 ЛендингПро. Сергей Сухоруков. Все права защищены. --><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:${bg};color:${fg};line-height:1.6}.hero{padding:100px 24px 80px;text-align:center;background:linear-gradient(135deg,${pal.p}15,${pal.s}15)}.hero h1{font-size:clamp(32px,5vw,56px);font-weight:800;margin-bottom:20px;line-height:1.1;color:${fg}}.hero p{font-size:clamp(16px,2vw,20px);color:${muted};max-width:600px;margin:0 auto 32px}.btn{display:inline-block;padding:16px 36px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;border:none;border-radius:${radius};font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}.features{padding:80px 24px;background:${card}}.features-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}.feature{padding:28px;background:${bg};border:1px solid ${border};border-radius:${radius}}.feature-icon{font-size:32px;margin-bottom:14px}.feature h3{font-size:18px;margin-bottom:10px;color:${fg}}.feature p{color:${muted};font-size:14px}@media(max-width:768px){.hero{padding:60px 20px 50px}.features-grid{grid-template-columns:1fr}}</style></head><body><section class="hero"><h1>${d.title}</h1><p>${d.subtitle}. ${d.desc}</p><a href="#leadForm" class="btn">${d.cta}</a></section><section class="features"><div class="features-grid">${features}</div></section>${blocks}<footer style="padding:40px 24px;text-align:center;color:${muted};font-size:13px;border-top:1px solid ${border}">© 2026 · ЛендингПро · Сергей Сухоруков</footer><script>/* © 2026 ЛендингПро. Сергей Сухоруков. Все права защищены. */if(document.getElementById('td')){let s=2*86400+14*3600+37*60+45;setInterval(()=>{s--;if(s<0)s=0;const dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;document.getElementById('td').textContent=String(dd).padStart(2,'0');document.getElementById('th').textContent=String(h).padStart(2,'0');document.getElementById('tm').textContent=String(m).padStart(2,'0');document.getElementById('ts').textContent=String(ss).padStart(2,'0');},1000);}<\/script></body></html>`;
 }
-<\/script></body></html>`;
-}
+
 function updatePreview(){
   if(!currentData)return;
   currentData.title=document.getElementById('eTitle').value||currentData.title;
@@ -788,34 +1073,42 @@ function updatePreview(){
   const ac=document.querySelector('#eColors .color-chip.active');
   if(ac)currentData.color=ac.dataset.color;
   currentData.blocks=[...document.querySelectorAll('#eBlocks input:checked')].map(i=>i.value);
-  const html=buildLanding(currentData);
-  document.getElementById('previewFrame').srcdoc=html;
+  document.getElementById('previewFrame').srcdoc=buildLanding(currentData);
 }
+
 document.getElementById('btnExport').addEventListener('click',()=>{
-  if(!currentData){toast('⚠️ Сначала сгенерируйте лендинг');return;}
-  const html=buildLanding(currentData);
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  if(!currentData){toast('⚠️ Сначала сгенерируйте');return;}
+  const blob=new Blob([buildLanding(currentData)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;a.download='landing-'+Date.now()+'.html';
   document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
   toast('⬇ HTML скачан');
 });
+
 document.getElementById('btnCopy').addEventListener('click',()=>{
-  if(!currentData){toast('⚠️ Сначала сгенерируйте лендинг');return;}
-  const html=buildLanding(currentData);
-  navigator.clipboard.writeText(html).then(()=>toast('📋 Код скопирован')).catch(()=>toast('❌ Ошибка копирования'));
+  if(!currentData){toast('⚠️ Сначала сгенерируйте');return;}
+  navigator.clipboard.writeText(buildLanding(currentData)).then(()=>toast('📋 Скопирован')).catch(()=>toast('❌ Ошибка'));
 });
-document.getElementById('btnRegen').addEventListener('click',()=>{
-  if(!currentData){toast('⚠️ Сначала сгенерируйте лендинг');return;}
-  const variants=['Решение, которое работает','Ваш бизнес — наша задача','Результат с первого дня','Профессионально и надёжно','Новый уровень вашего бизнеса'];
-  currentData.title=variants[Math.floor(Math.random()*variants.length)];
-  document.getElementById('eTitle').value=currentData.title;
-  updatePreview();toast('🔄 Перегенерировано');
-});
+
 document.querySelectorAll('.nav-links a').forEach(a=>{
   a.addEventListener('click',e=>{const href=a.getAttribute('href');if(href.startsWith('#')){e.preventDefault();document.querySelector(href)?.scrollIntoView({behavior:'smooth'});}});
 });
-document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');});});
+
+document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id);});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.show').forEach(m=>closeModal(m.id));});
+
+function updateAIStatus(){
+  const text=document.getElementById('aiStatusText');
+  if(GIGACHAT_API_KEY)text.textContent='AI: GigaChat (премиум)';
+  else text.textContent='AI: Pollinations (бесплатно)';
+}
+updateAIStatus();
+
+// Копирайт в консоли браузера (F12)
+console.log('%c⚡ ЛЕНДИНГПРО v1.0','color:#8b5cf6;font-size:24px;font-weight:bold;');
+console.log('%c© 2026 Сергей Сухоруков. Все права защищены.','color:#f472b6;font-size:14px;');
+console.log('%cКопирование запрещено. Ст. 146 УК РФ.','color:#ef4444;font-size:12px;');
 </script>
+<!-- © 2026 ЛендингПро. Автор: Сергей Сухоруков. Все права защищены. -->
 </body>
 </html>
