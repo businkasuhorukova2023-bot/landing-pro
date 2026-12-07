@@ -6,15 +6,14 @@
 <title>ЛендингПро — AI-генератор лендингов</title>
 <!--
   ============================================================
-  ЛЕНДИНГПРО — AI-ГЕНЕРАТОР ЛЕНДИНГОВ v1.0
+  ЛЕНДИНГПРО v1.1 — AI-ГЕНЕРАТОР ЛЕНДИНГОВ
   ============================================================
   © 2026 Сергей Сухоруков. Все права защищены.
-  
   Лицензия: Proprietary (частная собственность)
   Автор: Сергей Сухоруков
   Email: sukhорukov19807580@gmail.com
   
-  ЗАПРЕЩЕНО без письменного разрешения автора:
+  ЗАПРЕЩЕНО без письменного разрешения:
   - Копирование кода полностью или частично
   - Распространение и перепубликация
   - Модификация и создание производных продуктов
@@ -177,9 +176,11 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
 .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .video-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all .3s}
 .video-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow-glow)}
-.video-thumb{aspect-ratio:16/9;background:var(--bg2);position:relative;display:flex;align-items:center;justify-content:center}
-.video-thumb img{width:100%;height:100%;object-fit:cover}
-.video-thumb .play{position:absolute;width:60px;height:60px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:var(--shadow-glow)}
+.video-thumb{aspect-ratio:16/9;background:var(--bg2);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.video-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.video-card:hover .video-thumb img{transform:scale(1.05)}
+.video-thumb .play{position:absolute;width:60px;height:60px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:var(--shadow-glow);transition:transform .2s}
+.video-card:hover .play{transform:scale(1.1)}
 .video-info{padding:18px}
 .video-info h3{font-size:15px;font-weight:700;margin-bottom:6px}
 .video-info p{font-size:12.5px;color:var(--muted)}
@@ -215,16 +216,14 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
 .chat-input input:focus{outline:none;border-color:var(--accent)}
 .chat-input button{width:44px;height:44px;border-radius:10px;background:var(--grad);color:#fff;font-size:18px;flex-shrink:0;transition:all .2s}
 .chat-input button:hover{transform:scale(1.05)}
-.chat-settings{padding:10px 16px;background:var(--bg2);border-top:1px solid var(--border);font-size:11px;color:var(--dim);display:flex;justify-content:space-between;align-items:center}
-.chat-settings a{color:var(--accent3);text-decoration:underline}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
 .modal-content{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:40px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
 .modal-content.large{max-width:900px}
-.modal-content.video-modal{max-width:900px;padding:0;background:#000;border-radius:var(--radius-lg)}
-.modal-content.video-modal iframe{width:100%;aspect-ratio:16/9;border:0;display:block;border-radius:var(--radius-lg)}
-.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:8px;background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;z-index:2}
-.modal-close:hover{background:var(--danger);color:#fff}
+.modal-content.video-modal{max-width:900px;padding:0;background:#000;border-radius:var(--radius-lg);overflow:hidden}
+.modal-content.video-modal iframe{width:100%;height:100%;min-height:500px;border:0;display:block}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:8px;background:rgba(0,0,0,0.7);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .2s;z-index:10;border:1px solid rgba(255,255,255,0.2)}
+.modal-close:hover{background:var(--danger);border-color:transparent}
 .modal h2{font-family:'Manrope',sans-serif;font-size:28px;margin-bottom:20px}
 .modal p{color:var(--muted);margin-bottom:24px;line-height:1.6}
 .modal-form{display:flex;flex-direction:column;gap:14px;margin-top:20px}
@@ -241,7 +240,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
 .loader{width:64px;height:64px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--accent);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .loader-text{color:var(--muted);font-size:14px;font-weight:600}
-.ai-status{position:fixed;top:80px;right:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 18px;font-size:13px;color:var(--muted);z-index:90;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow)}
+.ai-status{position:fixed;top:80px;right:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;font-size:12px;color:var(--muted);z-index:90;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
 .ai-status .dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulse 2s infinite}
 @media(max-width:900px){.nav-links{display:none}.hero{padding:110px 0 50px}.editor{grid-template-columns:1fr}.editor-panel,.editor-preview{height:auto;min-height:400px}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}.price-card.featured{transform:none}.price-card.featured:hover{transform:translateY(-4px)}.generator-wrap{padding:24px}.calc-box{grid-template-columns:1fr}.calc-result{position:static}.chat-panel{width:calc(100vw - 32px);height:70vh;right:16px;bottom:88px}.ai-status{top:auto;bottom:100px;right:16px}}
 </style>
@@ -299,7 +298,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
       <div class="form-grid">
         <div class="form-group full">
           <label>Опишите ваш проект</label>
-          <textarea id="fDesc" placeholder="Например: Онлайн-школа английского для взрослых с носителями языка..."></textarea>
+          <textarea id="fDesc" placeholder="Например: Кофейня в центре города, specialty coffee, уютная атмосфера..."></textarea>
         </div>
         <div class="form-group">
           <label>Тип лендинга</label>
@@ -434,6 +433,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
             <div class="field"><label>Ссылка на видео</label>
               <input id="eVideoUrl" type="text" placeholder="https://youtube.com/watch?v=...">
             </div>
+            <p style="font-size:11px;color:var(--dim);margin-top:6px">Вставьте полную ссылку на видео</p>
           </div>
           <div class="editor-actions">
             <button class="btn-export" id="btnExport">⬇ Скачать HTML</button>
@@ -744,23 +744,21 @@ footer{padding:50px 0 24px;border-top:1px solid var(--border);background:linear-
 </div>
 
 <div class="modal" id="videoModal">
-  <div class="modal-content" style="padding:0;background:#000;max-width:900px;position:relative">
+  <div class="modal-content video-modal">
     <button class="modal-close" onclick="closeModal('videoModal')">✕</button>
-    <iframe id="videoFrame" src="" style="width:100%;aspect-ratio:16/9;border:0;display:block" allowfullscreen></iframe>
+    <iframe id="videoFrame" src="" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
   </div>
 </div>
 
 <script>
 /**
  * ============================================================
- * ЛЕНДИНГПРО v1.0 — AI-ГЕНЕРАТОР ЛЕНДИНГОВ
+ * ЛЕНДИНГПРО v1.1 — AI-ГЕНЕРАТОР ЛЕНДИНГОВ
  * ============================================================
  * © 2026 Сергей Сухоруков. Все права защищены.
- * 
  * Этот код — интеллектуальная собственность автора.
  * Копирование, распространение, модификация без разрешения
  * запрещены и преследуются по ст. 146 УК РФ.
- * 
  * Автор: Сергей Сухоруков
  * Email: sukhорukov19807580@gmail.com
  * ============================================================
@@ -804,7 +802,7 @@ document.querySelectorAll('.video-source-btn').forEach(btn=>{
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2500);}
 function scrollToGenerator(){document.getElementById('generator').scrollIntoView({behavior:'smooth'});}
 function showDemo(){document.getElementById('demoModal').classList.add('show');}
-function closeModal(id){document.getElementById(id).classList.remove('show');if(id==='videoModal')document.getElementById('videoFrame').src='';}
+function closeModal(id){document.getElementById(id).classList.remove('show');if(id==='videoModal'){const f=document.getElementById('videoFrame');f.src='';f.removeAttribute('src');}}
 
 function selectPlan(plan){
   const plans={
@@ -849,9 +847,16 @@ function orderCalc(){
   document.getElementById('planModal').classList.add('show');
 }
 
+// ===== ВИДЕО-УРОКИ (ИСПРАВЛЕНО) =====
 document.querySelectorAll('.video-card').forEach(card=>{
   card.addEventListener('click',()=>{
-    document.getElementById('videoFrame').src='https://www.youtube.com/embed/'+card.dataset.video+'?autoplay=1&rel=0';
+    const videoId=card.dataset.video;
+    const iframe=document.getElementById('videoFrame');
+    // Сначала очищаем, потом устанавливаем — это заставляет браузер перезагрузить iframe
+    iframe.src='';
+    setTimeout(()=>{
+      iframe.src='https://www.youtube.com/embed/'+videoId+'?autoplay=1&rel=0';
+    },50);
     document.getElementById('videoModal').classList.add('show');
   });
 });
@@ -894,10 +899,10 @@ async function sendChat(){
     if(!res.ok)throw new Error('HTTP '+res.status);
     const answer=await res.text();
     typing.remove();
-    addMsg(answer.trim()||'Не получил ответ.','bot');
+    addMsg(answer.trim()||'Не получил ответ. Попробуйте ещё раз.','bot');
   }catch(e){
     typing.remove();
-    addMsg('⚠️ AI недоступен. Напишите на support@landingpro.ru','bot');
+    addMsg('⚠️ AI временно недоступен. Попробуйте через 10 секунд или напишите на support@landingpro.ru','bot');
   }
   chatBusy=false;
 }
@@ -909,7 +914,7 @@ async function generateAITexts(description,type,segment,lang){
   const prompt=`Создай продающий лендинг на ${langNames[lang]||'русском'} для: ${description}
 Тип: ${typeNames[type]||'лендинг'}
 Аудитория: ${segmentNames[segment]||'бизнес'}
-Ответ строго JSON: {"title":"заголовок 5-8 слов","subtitle":"подзаголовок","description":"описание 2-3 предложения","cta":"текст кнопки"}`;
+Ответ строго JSON: {"title":"заголовок 5-8 слов","subtitle":"подзаголовок 10-15 слов","description":"описание 2-3 предложения","cta":"текст кнопки 2-4 слова"}`;
   if(GIGACHAT_API_KEY){
     try{
       const res=await fetch('https://gigachat.devices.sberbank.ru/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+GIGACHAT_API_KEY},body:JSON.stringify({model:'GigaChat',messages:[{role:'user',content:prompt}],temperature:0.7,max_tokens:500})});
@@ -929,7 +934,12 @@ function parseAIResponse(text){
     const jsonMatch=text.match(/\{[\s\S]*?\}/);
     if(!jsonMatch)return null;
     const json=JSON.parse(jsonMatch[0]);
-    return{title:json.title||'',subtitle:json.subtitle||'',desc:json.description||'',cta:json.cta||'Узнать больше'};
+    return{
+      title:json.title||'',
+      subtitle:json.subtitle||'',
+      desc:json.description||json.desc||'',
+      cta:json.cta||json.button||'Узнать больше'
+    };
   }catch(e){return null;}
 }
 
@@ -958,7 +968,8 @@ function parseDescription(desc,type){
   if(!desc)return CONTENT[type];
   const d=desc.toLowerCase();
   let t=CONTENT[type].title,s=CONTENT[type].sub,dd=CONTENT[type].desc,c=CONTENT[type].cta;
-  if(d.includes('английск')||d.includes('english')){t='Английский который работает';s='Разговорный с носителями';dd='Индивидуальные занятия, гарантия 90 дней.';c='Пробный урок';}
+  if(d.includes('кофе')||d.includes('кофейн')){t='Кофейня вашей мечты';s='Свежая обжарка и уютная атмосфера';dd='Авторские напитки, домашняя выпечка, бесплатная доставка в радиусе 3 км.';c='Посетить нас';}
+  else if(d.includes('английск')||d.includes('english')){t='Английский который работает';s='Разговорный с носителями';dd='Индивидуальные занятия, гарантия 90 дней.';c='Пробный урок';}
   else if(d.includes('курс')||d.includes('школ')){t='Освойте профессию';s='Практическое обучение';dd='Программа с сертификатом.';c='Начать';}
   else if(d.includes('магазин')||d.includes('товар')){t='Товары которые выбирают';s='Качество проверено';dd='Ассортимент, доставка, гарантия.';c='Каталог';}
   else if(d.includes('услуг')||d.includes('сервис')){t='Профессиональные услуги';s='Решаем задачи';dd='Эксперты, прозрачные цены.';c='Консультация';}
@@ -969,7 +980,7 @@ function parseDescription(desc,type){
 function extractVideoId(url,source){
   if(!url)return null;
   try{
-    if(source==='youtube'){const m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);return m?m[1]:null;}
+    if(source==='youtube'){const m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);return m?m[1]:null;}
     if(source==='vk'){const m=url.match(/video(-?\d+)_(\d+)/);return m?{oid:m[1],id:m[2]}:null;}
     if(source==='rutube'){const m=url.match(/rutube\.ru\/video\/([a-f0-9]+)/);return m?m[1]:null;}
   }catch(e){}
@@ -1002,7 +1013,14 @@ document.getElementById('genBtn').addEventListener('click',async()=>{
   const aiTexts=await generateAITexts(desc,type,segment,lang);
   const c=aiTexts||parseDescription(desc,type);
   clearInterval(iv);
-  currentData={title:c.title,subtitle:c.sub,desc:c.desc,cta:c.cta,type,style,color,blocks,segment,lang,originalDesc:desc};
+  // ИСПРАВЛЕНИЕ: защита от undefined
+  currentData={
+    title:c.title||'Ваш бизнес',
+    subtitle:c.subtitle||c.sub||'',
+    desc:c.desc||c.description||'',
+    cta:c.cta||'Узнать больше',
+    type,style,color,blocks,segment,lang,originalDesc:desc
+  };
   document.getElementById('eTitle').value=currentData.title;
   document.getElementById('eSubtitle').value=currentData.subtitle;
   document.getElementById('eCta').value=currentData.cta;
@@ -1024,7 +1042,10 @@ document.getElementById('btnRegenText').addEventListener('click',async()=>{
   toast('🔄 AI перегенерирует...');
   const aiTexts=await generateAITexts(currentData.originalDesc,currentData.type,currentData.segment,currentData.lang);
   if(aiTexts){
-    currentData.title=aiTexts.title;currentData.subtitle=aiTexts.subtitle;currentData.desc=aiTexts.desc;currentData.cta=aiTexts.cta;
+    currentData.title=aiTexts.title||currentData.title;
+    currentData.subtitle=aiTexts.subtitle||'';
+    currentData.desc=aiTexts.desc||currentData.desc;
+    currentData.cta=aiTexts.cta||currentData.cta;
     document.getElementById('eTitle').value=currentData.title;
     document.getElementById('eSubtitle').value=currentData.subtitle;
     document.getElementById('eCta').value=currentData.cta;
@@ -1060,15 +1081,16 @@ function buildLanding(d){
   if(d.blocks.includes('timer'))blocks+=`<section style="padding:60px 24px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;text-align:center"><h2 style="font-size:28px;margin-bottom:24px">⏰ Предложение через:</h2><div style="display:flex;gap:16px;justify-content:center;font-size:32px;font-weight:800;flex-wrap:wrap"><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="td">02</div><div style="font-size:12px">дней</div></div><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="th">14</div><div style="font-size:12px">часов</div></div><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="tm">37</div><div style="font-size:12px">минут</div></div><div style="background:rgba(255,255,255,0.2);padding:16px 24px;border-radius:12px;min-width:80px"><div id="ts">45</div><div style="font-size:12px">секунд</div></div></div></section>`;
   if(d.blocks.includes('map'))blocks+=`<section style="padding:80px 24px;background:${bg}"><div style="max-width:1100px;margin:0 auto;text-align:center"><h2 style="font-size:32px;margin-bottom:32px;color:${fg}">Как нас найти</h2><div style="aspect-ratio:16/9;border-radius:${radius};overflow:hidden;border:1px solid ${border}"><iframe src="https://yandex.ru/map-widget/v1/?ll=37.6173,55.7558&z=12" style="width:100%;height:100%;border:0" allowfullscreen></iframe></div><p style="color:${muted};margin-top:20px">📍 Москва | 📞 +7 (999) 123-45-67</p></div></section>`;
   if(d.blocks.includes('benefits'))blocks+=`<section style="padding:60px 24px;background:${card}"><div style="max-width:1100px;margin:0 auto;text-align:center"><h2 style="font-size:28px;margin-bottom:32px;color:${fg}">Почему мы</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">${[['🏆','10 лет'],['👥','5000+'],['🔒','Безопасно'],['🎧','24/7']].map(([ic,t])=>`<div style="padding:20px;background:${bg};border:1px solid ${border};border-radius:${radius}"><div style="font-size:28px;margin-bottom:8px">${ic}</div><div style="font-weight:700;color:${fg}">${t}</div></div>`).join('')}</div></div></section>`;
-  return `<!DOCTYPE html><html lang="${d.lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${d.title}</title><!-- © 2026 ЛендингПро. Сергей Сухоруков. Все права защищены. --><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:${bg};color:${fg};line-height:1.6}.hero{padding:100px 24px 80px;text-align:center;background:linear-gradient(135deg,${pal.p}15,${pal.s}15)}.hero h1{font-size:clamp(32px,5vw,56px);font-weight:800;margin-bottom:20px;line-height:1.1;color:${fg}}.hero p{font-size:clamp(16px,2vw,20px);color:${muted};max-width:600px;margin:0 auto 32px}.btn{display:inline-block;padding:16px 36px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;border:none;border-radius:${radius};font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}.features{padding:80px 24px;background:${card}}.features-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}.feature{padding:28px;background:${bg};border:1px solid ${border};border-radius:${radius}}.feature-icon{font-size:32px;margin-bottom:14px}.feature h3{font-size:18px;margin-bottom:10px;color:${fg}}.feature p{color:${muted};font-size:14px}@media(max-width:768px){.hero{padding:60px 20px 50px}.features-grid{grid-template-columns:1fr}}</style></head><body><section class="hero"><h1>${d.title}</h1><p>${d.subtitle}. ${d.desc}</p><a href="#leadForm" class="btn">${d.cta}</a></section><section class="features"><div class="features-grid">${features}</div></section>${blocks}<footer style="padding:40px 24px;text-align:center;color:${muted};font-size:13px;border-top:1px solid ${border}">© 2026 · ЛендингПро · Сергей Сухоруков</footer><script>/* © 2026 ЛендингПро. Сергей Сухоруков. Все права защищены. */if(document.getElementById('td')){let s=2*86400+14*3600+37*60+45;setInterval(()=>{s--;if(s<0)s=0;const dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;document.getElementById('td').textContent=String(dd).padStart(2,'0');document.getElementById('th').textContent=String(h).padStart(2,'0');document.getElementById('tm').textContent=String(m).padStart(2,'0');document.getElementById('ts').textContent=String(ss).padStart(2,'0');},1000);}<\/script></body></html>`;
+  return `<!DOCTYPE html><html lang="${d.lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${d.title}</title><!-- © 2026 ЛендингПро. Сергей Сухоруков. Все права защищены. --><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:${bg};color:${fg};line-height:1.6}.hero{padding:100px 24px 80px;text-align:center;background:linear-gradient(135deg,${pal.p}15,${pal.s}15)}.hero h1{font-size:clamp(32px,5vw,56px);font-weight:800;margin-bottom:20px;line-height:1.1;color:${fg}}.hero p{font-size:clamp(16px,2vw,20px);color:${muted};max-width:600px;margin:0 auto 32px}.btn{display:inline-block;padding:16px 36px;background:linear-gradient(135deg,${pal.p},${pal.s});color:#fff;border:none;border-radius:${radius};font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}.features{padding:80px 24px;background:${card}}.features-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}.feature{padding:28px;background:${bg};border:1px solid ${border};border-radius:${radius}}.feature-icon{font-size:32px;margin-bottom:14px}.feature h3{font-size:18px;margin-bottom:10px;color:${fg}}.feature p{color:${muted};font-size:14px}@media(max-width:768px){.hero{padding:60px 20px 50px}.features-grid{grid-template-columns:1fr}}</style></head><body><section class="hero"><h1>${d.title}</h1><p>${d.subtitle||''}. ${d.desc||''}</p><a href="#leadForm" class="btn">${d.cta}</a></section><section class="features"><div class="features-grid">${features}</div></section>${blocks}<footer style="padding:40px 24px;text-align:center;color:${muted};font-size:13px;border-top:1px solid ${border}">© 2026 · ЛендингПро · Сергей Сухоруков</footer><script>/* © 2026 ЛендингПро. Сергей Сухоруков. Все права защищены. */if(document.getElementById('td')){let s=2*86400+14*3600+37*60+45;setInterval(()=>{s--;if(s<0)s=0;const dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;document.getElementById('td').textContent=String(dd).padStart(2,'0');document.getElementById('th').textContent=String(h).padStart(2,'0');document.getElementById('tm').textContent=String(m).padStart(2,'0');document.getElementById('ts').textContent=String(ss).padStart(2,'0');},1000);}<\/script></body></html>`;
 }
 
 function updatePreview(){
   if(!currentData)return;
-  currentData.title=document.getElementById('eTitle').value||currentData.title;
-  currentData.subtitle=document.getElementById('eSubtitle').value||currentData.subtitle;
-  currentData.cta=document.getElementById('eCta').value||currentData.cta;
-  currentData.desc=document.getElementById('eDesc').value||currentData.desc;
+  // ИСПРАВЛЕНИЕ: защита от undefined
+  currentData.title=document.getElementById('eTitle').value||currentData.title||'Ваш бизнес';
+  currentData.subtitle=document.getElementById('eSubtitle').value||currentData.subtitle||'';
+  currentData.cta=document.getElementById('eCta').value||currentData.cta||'Узнать больше';
+  currentData.desc=document.getElementById('eDesc').value||currentData.desc||'';
   currentData.style=document.getElementById('eStyle').value;
   const ac=document.querySelector('#eColors .color-chip.active');
   if(ac)currentData.color=ac.dataset.color;
@@ -1104,8 +1126,7 @@ function updateAIStatus(){
 }
 updateAIStatus();
 
-// Копирайт в консоли браузера (F12)
-console.log('%c⚡ ЛЕНДИНГПРО v1.0','color:#8b5cf6;font-size:24px;font-weight:bold;');
+console.log('%c⚡ ЛЕНДИНГПРО v1.1','color:#8b5cf6;font-size:24px;font-weight:bold;');
 console.log('%c© 2026 Сергей Сухоруков. Все права защищены.','color:#f472b6;font-size:14px;');
 console.log('%cКопирование запрещено. Ст. 146 УК РФ.','color:#ef4444;font-size:12px;');
 </script>
